@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Infrastructure | dashaun.cloud</title>
+  <meta name="description" content="Heterogeneous local GPU and unified-memory accelerator fabric unified behind AgentGateway (agentrouter.dashaun.ai) with OIDC JWT auth, CEL RBAC, and OpenTelemetry token observability.">
+  <link rel="canonical" href="https://dashaun.cloud/environments/ai-infrastructure.html">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('dashaun-cloud-theme');
+      if (t === 'dark' || t === 'light') {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    })();
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="18" height="7" rx="1.5"/>
+          <path d="M10 6.5h4M6.5 10v4M17.5 10v4"/>
+        </svg>
+      </span>
+      <span>dashaun.cloud</span>
+    </a>
+
+    <nav class="site-nav" data-site-nav aria-label="Primary navigation">
+      <a href="/">Topology</a>
+      <a href="/environments/automation.html">Automation</a>
+      <a href="/environments/ai-infrastructure.html" aria-current="page">AI Infrastructure</a>
+      <a href="/environments/k11.html">K11 (FD1)</a>
+      <a href="/environments/nuc.html">NUC (FD2)</a>
+      <a href="/roadmap.html">Roadmap</a>
+      <a href="/gallery.html">Hardware</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-sm" data-theme-toggle aria-label="Toggle color theme">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <span data-theme-label>Dark Mode</span>
+      </button>
+      <button type="button" class="btn btn-sm nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation menu">
+        Menu
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="page-hero-row">
+      <div>
+        <h1>AI Infrastructure</h1>
+          <p>Heterogeneous local GPU and unified-memory accelerator fabric unified behind AgentGateway (agentrouter.dashaun.ai) with OIDC JWT auth, CEL RBAC, and OpenTelemetry token observability.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <span class="badge badge-live">Live Today</span>
+        <a class="btn btn-sm" href="/">&larr; Connected Topology</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" style="border-top:none;" data-models-root>
+  <div class="wrap">
+    <div class="section-header">
+      <div>
+        <h2>Available Accelerator Types</h2>
+        <p>Heterogeneous local compute matched to each inference profile. Hardware types are published transparently while machine quantities remain private.</p>
+      </div>
+      <span class="meta-pill">Gateway: <code class="mono">agentrouter.dashaun.ai/v1</code></span>
+    </div>
+
+    <div class="accelerator-list" data-accelerators></div>
+
+    <div class="section-header" id="models" style="margin-top:3rem;">
+      <div>
+        <h2>Routed Model Catalog</h2>
+        <p>Every model below is verified live behind AgentGateway with strict OIDC JWT authentication and OpenTelemetry token tracking.</p>
+      </div>
+    </div>
+
+    <div class="catalog-controls">
+      <div class="filter-pills" data-model-filters></div>
+      <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <span class="mono" style="font-size:0.82rem;color:var(--ink-subtle);" data-model-count></span>
+        <input type="search" class="search-input" data-model-search placeholder="Filter models or accelerators..." aria-label="Filter available AI models">
+      </div>
+    </div>
+
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Model &amp; Gateway ID</th>
+            <th>Serving Engine</th>
+            <th>Accelerator Type</th>
+            <th>Capabilities</th>
+            <th>Primary Role</th>
+          </tr>
+        </thead>
+        <tbody data-model-tbody>
+          <tr><td colspan="5">Loading live model catalog...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="prose-band">
+  <div class="wrap">
+    <article class="prose">
+      <h2><a href="#unified-routing-through-agentgateway" id="unified-routing-through-agentgateway">Unified Routing Through AgentGateway</a></h2>
+<p>Instead of wiring every application, IDE, or agent directly to individual inference servers, all local AI traffic enters one Kubernetes-native <strong>AgentGateway</strong> deployed inside the Automation Environment&rsquo;s KIND cluster and published at <code>https://agentrouter.dashaun.ai/v1</code>.</p>
+<ol>
+<li><strong>Authentication &amp; Authorization:</strong> Every request must carry a valid OIDC JWT issued by the platform identity provider. Strict JWKS validation runs at the gateway edge before a request touches any model backend. Per-user CEL authorization policies separate open direct LLM models from restricted virtual agent routes.</li>
+<li><strong>Protocol Normalization:</strong> Direct backends run a mix of OpenAI-compatible vLLM engines and Ollama MLX servers. <code>AgentgatewayModel</code> manifests normalize <code>/v1</code> base paths and apply model-name transformations where needed so clients only ever speak standard OpenAI Chat Completions and streaming.</li>
+<li><strong>Encrypted Mesh Egress:</strong> AgentGateway reaches each physical accelerator host over the private Tailscale mesh. Inference servers never expose public ports.</li>
+<li><strong>Token &amp; Latency Observability:</strong> An <code>AgentgatewayPolicy</code> streams OpenTelemetry traces and structured access logs to the host Grafana LGTM stack while Prometheus scrapes per-model, per-user, per-app, and per-agent token consumption, Time to First Token (TTFT), and Time Per Output Token (TPOT).</li>
+</ol>
+<h2><a href="#workload-to-hardware-fit" id="workload-to-hardware-fit">Workload-to-Hardware Fit</a></h2>
+<p>Rather than forcing a single accelerator class to handle every workload, the AI Infrastructure pairs distinct hardware architectures with the jobs they execute best:</p>
+<ul>
+<li><strong>Distributed Unified Memory (NVIDIA DGX Spark):</strong> High-speed QSFP interconnect enables large multimodal reasoning and vision models with extended context windows for complex agentic coding sessions.</li>
+<li><strong>Discrete Blackwell CUDA (NVIDIA GeForce RTX 5090):</strong> Delivers rapid token throughput for low-latency coding, vision checks, and live customer Spring AI demonstrations.</li>
+<li><strong>High-Capacity ROCm Unified Memory (AMD Ryzen AI Max+ PRO / Radeon 8065S):</strong> Hosts sparse Mixture-of-Experts models via vLLM on ROCm for additional concurrent inference capacity.</li>
+<li><strong>Unified Memory MLX (Apple Silicon):</strong> Quiet, efficient Ollama serving for thinking models, embeddings, fast classifiers, and creative drafting.</li>
+<li><strong>Dedicated Media Acceleration (NVIDIA GeForce RTX 4090):</strong> Runs local ComfyUI image, audio, and video generation pipelines behind a Spring AI MCP server.</li>
+</ul>
+
+    </article>
+  </div>
+</section>
+
+</main>
+
+<dialog class="lightbox" data-lightbox aria-label="Hardware photo preview">
+  <div class="lightbox-inner">
+    <img src="" alt="">
+    <div class="lightbox-bar">
+      <strong data-lightbox-title></strong>
+      <button type="button" class="btn btn-sm" data-lightbox-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong style="color:var(--ink);font-family:var(--font-display);">dashaun.cloud</strong>
+      <p style="margin:0.35rem 0 0;font-size:0.88rem;">
+        Living homelab architecture by DaShaun Carter. Built with JBake, published via GitHub Actions to GitHub Pages.
+        Public DNS only; private IPs, internal hostnames, hardware counts, and machine identifiers are intentionally omitted.
+      </p>
+    </div>
+    <div class="footer-links">
+      <a href="/environments/automation.html">Automation</a>
+      <a href="/environments/ai-infrastructure.html">AI Infrastructure</a>
+      <a href="/environments/k11.html">K11 (FD1)</a>
+      <a href="/environments/nuc.html">NUC (FD2)</a>
+      <a href="/roadmap.html">Roadmap</a>
+      <a href="/gallery.html">Hardware</a>
+      <a href="https://dashaun.com" target="_blank" rel="noopener">dashaun.com</a>
+      <a href="https://github.com/dashaun-cloud" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/lab-viz.js" defer></script>
+</body>
+</html>

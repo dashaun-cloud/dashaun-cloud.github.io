@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K11 Environment (Failure Domain 1) | dashaun.cloud</title>
+  <meta name="description" content="Under construction: GMKtec NucBox K11 virtualization cluster with 2.5 GbE switching and dedicated shared NAS forming Failure Domain 1 for multi-domain Cloud Foundry and active-active GemFire.">
+  <link rel="canonical" href="https://dashaun.cloud/environments/k11.html">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('dashaun-cloud-theme');
+      if (t === 'dark' || t === 'light') {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    })();
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="18" height="7" rx="1.5"/>
+          <path d="M10 6.5h4M6.5 10v4M17.5 10v4"/>
+        </svg>
+      </span>
+      <span>dashaun.cloud</span>
+    </a>
+
+    <nav class="site-nav" data-site-nav aria-label="Primary navigation">
+      <a href="/">Topology</a>
+      <a href="/environments/automation.html">Automation</a>
+      <a href="/environments/ai-infrastructure.html">AI Infrastructure</a>
+      <a href="/environments/k11.html" aria-current="page">K11 (FD1)</a>
+      <a href="/environments/nuc.html">NUC (FD2)</a>
+      <a href="/roadmap.html">Roadmap</a>
+      <a href="/gallery.html">Hardware</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-sm" data-theme-toggle aria-label="Toggle color theme">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <span data-theme-label>Dark Mode</span>
+      </button>
+      <button type="button" class="btn btn-sm nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation menu">
+        Menu
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="page-hero-row">
+      <div>
+        <h1>K11 Environment (Failure Domain 1)</h1>
+          <p>Under construction: GMKtec NucBox K11 virtualization cluster with 2.5 GbE switching and dedicated shared NAS forming Failure Domain 1 for multi-domain Cloud Foundry and active-active GemFire.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <span class="badge badge-construction">Under Construction</span>
+        <a class="btn btn-sm" href="/">&larr; Connected Topology</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="prose-band">
+  <div class="wrap">
+    <article class="prose">
+      <h2><a href="#architectural-role" id="architectural-role">Architectural Role</a></h2>
+<p>The K11 Environment is <strong>Failure Domain 1 (FD1)</strong> in a dual-failure-domain homelab design. Paired with the independent NUC Environment (Failure Domain 2) under a single vCenter 8 management plane, FD1 and FD2 let live customer demos prove how Cloud Foundry / Tanzu Platform OSS and active-active GemFire survive losing an entire compute and storage domain without interrupting user traffic.</p>
+<p>Because both failure domains share a single household dual-WAN gateway, they are intentionally modeled as <strong>failure domains</strong> rather than independent availability zones: two ISP uplinks protect against WAN outages, while isolated switches, compute clusters, and NAS storage allow clean failure-domain evacuation drills.</p>
+<h2><a href="#current-build-milestones" id="current-build-milestones">Current Build Milestones</a></h2>
+<div class="milestone-grid">
+  <div class="milestone-step" data-state="done">
+    <span class="badge badge-live">Complete</span>
+    <h3>2.5 GbE Switch Staged</h3>
+    <p>Dedicated 2.5 GbE compute switch placed and wired to provide clean access ports for K11 compute nodes and Failure Domain 1 shared storage.</p>
+  </div>
+  <div class="milestone-step" data-state="active">
+    <span class="badge badge-construction">In Progress</span>
+    <h3>ESXi 8 Bring-Up</h3>
+    <p>Confirming UEFI firmware settings, validating 2.5 GbE NIC driver detection under ESXi 8, and commissioning cluster hosts onto segmented management, vMotion, and storage VLANs.</p>
+  </div>
+  <div class="milestone-step" data-state="planned">
+    <span class="badge badge-automation">Next</span>
+    <h3>vCenter 8 &amp; Shared NAS</h3>
+    <p>Join all K11 hosts to vCenter 8, configure HA/DRS admission control, and mount Failure Domain 1 shared Synology NAS datastores.</p>
+  </div>
+  <div class="milestone-step" data-state="planned">
+    <span class="badge badge-automation">Target</span>
+    <h3>Tanzu Platform OSS &amp; GemFire</h3>
+    <p>Deploy Cloud Foundry workloads and active-active GemFire peers spanning FD1 and FD2 behind Cloudflare edge health routing.</p>
+  </div>
+</div>
+<h2><a href="#target-stack" id="target-stack">Target Stack</a></h2>
+<ul>
+<li><strong>Compute:</strong> Compact GMKtec NucBox K11 cluster nodes (Ryzen 9 class, NVMe storage, dual 2.5 GbE interfaces) running VMware ESXi 8.</li>
+<li><strong>Storage:</strong> Independent Synology NAS dedicated strictly to Failure Domain 1 so storage maintenance or failure stays isolated from Failure Domain 2.</li>
+<li><strong>Network Segmentation:</strong> Separate VLANs for management, vMotion, storage, platform workloads, and general lab traffic.</li>
+<li><strong>Platform Goal:</strong> Run live Spring Boot and Spring AI workloads alongside Failure Domain 2 for zero-downtime region-drain and active-active conference demos.</li>
+</ul>
+
+    </article>
+  </div>
+</section>
+
+</main>
+
+<dialog class="lightbox" data-lightbox aria-label="Hardware photo preview">
+  <div class="lightbox-inner">
+    <img src="" alt="">
+    <div class="lightbox-bar">
+      <strong data-lightbox-title></strong>
+      <button type="button" class="btn btn-sm" data-lightbox-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong style="color:var(--ink);font-family:var(--font-display);">dashaun.cloud</strong>
+      <p style="margin:0.35rem 0 0;font-size:0.88rem;">
+        Living homelab architecture by DaShaun Carter. Built with JBake, published via GitHub Actions to GitHub Pages.
+        Public DNS only; private IPs, internal hostnames, hardware counts, and machine identifiers are intentionally omitted.
+      </p>
+    </div>
+    <div class="footer-links">
+      <a href="/environments/automation.html">Automation</a>
+      <a href="/environments/ai-infrastructure.html">AI Infrastructure</a>
+      <a href="/environments/k11.html">K11 (FD1)</a>
+      <a href="/environments/nuc.html">NUC (FD2)</a>
+      <a href="/roadmap.html">Roadmap</a>
+      <a href="/gallery.html">Hardware</a>
+      <a href="https://dashaun.com" target="_blank" rel="noopener">dashaun.com</a>
+      <a href="https://github.com/dashaun-cloud" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/lab-viz.js" defer></script>
+</body>
+</html>

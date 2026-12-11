@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physical Hardware Gallery | dashaun.cloud</title>
+  <meta name="description" content="Real photography of the physical homelab hardware, racks, and clusters behind dashaun.cloud, published safely with EXIF and identifying labels removed.">
+  <link rel="canonical" href="https://dashaun.cloud/gallery.html">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('dashaun-cloud-theme');
+      if (t === 'dark' || t === 'light') {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    })();
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="18" height="7" rx="1.5"/>
+          <path d="M10 6.5h4M6.5 10v4M17.5 10v4"/>
+        </svg>
+      </span>
+      <span>dashaun.cloud</span>
+    </a>
+
+    <nav class="site-nav" data-site-nav aria-label="Primary navigation">
+      <a href="/">Topology</a>
+      <a href="/environments/automation.html">Automation</a>
+      <a href="/environments/ai-infrastructure.html">AI Infrastructure</a>
+      <a href="/environments/k11.html">K11 (FD1)</a>
+      <a href="/environments/nuc.html">NUC (FD2)</a>
+      <a href="/roadmap.html">Roadmap</a>
+      <a href="/gallery.html" aria-current="page">Hardware</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-sm" data-theme-toggle aria-label="Toggle color theme">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <span data-theme-label>Dark Mode</span>
+      </button>
+      <button type="button" class="btn btn-sm nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation menu">
+        Menu
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="page-hero-row">
+      <div>
+        <h1>Physical Hardware Gallery</h1>
+          <p>Real photography of the physical homelab hardware, racks, and clusters behind dashaun.cloud, published safely with EXIF and identifying labels removed.</p>
+      </div>
+      <span class="badge badge-private">EXIF &amp; Labels Scrubbed</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="border-top:none;">
+  <div class="wrap">
+    <div class="gallery-grid" data-gallery-root>
+      <p>Loading hardware gallery...</p>
+    </div>
+  </div>
+</section>
+
+<section class="prose-band" style="border-top:1px solid var(--border);">
+  <div class="wrap">
+    <article class="prose">
+      <h2><a href="#publishing-photos-safely" id="publishing-photos-safely">Publishing Photos Safely</a></h2>
+<p>Homelab hardware deserves to be shown off, and sharing it publicly only takes a quick hygiene pass before committing each photo to <code>jbake-sources</code>:</p>
+<ol>
+<li><strong>Strip all EXIF and GPS metadata:</strong> Run <code>exiftool -all= photo.jpg</code> or <code>magick photo.jpg -strip -quality 84 assets/img/hardware/&lt;name&gt;.webp</code> before committing.</li>
+<li><strong>Check labels and screens:</strong> Confirm no serial number stickers, MAC addresses, static IP labels, Wi-Fi passwords, or terminal windows with private addresses appear in frame.</li>
+<li><strong>Add one entry in <code>assets/data/gallery.json</code>:</strong> Set <code>&quot;status&quot;: &quot;published&quot;</code> and <code>&quot;src&quot;: &quot;/img/hardware/&lt;name&gt;.webp&quot;</code>, push to <code>main</code>, and GitHub Actions automatically bakes and publishes the updated gallery to <code>https://dashaun.cloud/gallery.html</code>.</li>
+</ol>
+
+    </article>
+  </div>
+</section>
+
+</main>
+
+<dialog class="lightbox" data-lightbox aria-label="Hardware photo preview">
+  <div class="lightbox-inner">
+    <img src="" alt="">
+    <div class="lightbox-bar">
+      <strong data-lightbox-title></strong>
+      <button type="button" class="btn btn-sm" data-lightbox-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong style="color:var(--ink);font-family:var(--font-display);">dashaun.cloud</strong>
+      <p style="margin:0.35rem 0 0;font-size:0.88rem;">
+        Living homelab architecture by DaShaun Carter. Built with JBake, published via GitHub Actions to GitHub Pages.
+        Public DNS only; private IPs, internal hostnames, hardware counts, and machine identifiers are intentionally omitted.
+      </p>
+    </div>
+    <div class="footer-links">
+      <a href="/environments/automation.html">Automation</a>
+      <a href="/environments/ai-infrastructure.html">AI Infrastructure</a>
+      <a href="/environments/k11.html">K11 (FD1)</a>
+      <a href="/environments/nuc.html">NUC (FD2)</a>
+      <a href="/roadmap.html">Roadmap</a>
+      <a href="/gallery.html">Hardware</a>
+      <a href="https://dashaun.com" target="_blank" rel="noopener">dashaun.com</a>
+      <a href="https://github.com/dashaun-cloud" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/lab-viz.js" defer></script>
+</body>
+</html>

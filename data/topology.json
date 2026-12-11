@@ -1,0 +1,569 @@
+{
+  "updated": "2026-12-11",
+  "flows": [
+    {
+      "id": "all",
+      "label": "All Connections",
+      "description": "Full connected lab topology across public edge, automation, AI inference, observability, quality, and planned failure domains."
+    },
+    {
+      "id": "ingress",
+      "label": "Cloud Foundry",
+      "description": "Public HTTPS requests enter through Cloudflare Tunnel, hit Istio Gateway inside KIND, route via Gorouter to Cloud Foundry apps and backing services."
+    },
+    {
+      "id": "ai",
+      "label": "AI & AgentGateway",
+      "description": "Clients authenticate via OIDC JWT at agentrouter.dashaun.ai, pass CEL RBAC policies, traverse the private Tailscale mesh to vLLM and Ollama backends, and emit OTLP token telemetry."
+    },
+    {
+      "id": "telemetry",
+      "label": "LGTM Telemetry",
+      "description": "Cloud Foundry workloads, AgentGateway, and lab systems stream private OTLP metrics, logs, and traces into the durable host Grafana LGTM stack."
+    },
+    {
+      "id": "quality",
+      "label": "SonarQube",
+      "description": "Private CI/CD and Continuous Remediation workflows connect over Tailscale through oauth2-proxy and shared OIDC SSO into SonarQube CE."
+    },
+    {
+      "id": "planned",
+      "label": "K11 + NUC",
+      "description": "Dual ESXi 8 failure domains under vCenter 8 preparing to run multi-domain Cloud Foundry, Tanzu Platform OSS, and active-active GemFire."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare Edge & Tunnel",
+      "shortLabel": "Cloudflare Tunnel",
+      "zone": "edge",
+      "status": "live",
+      "category": "edge",
+      "x": 96,
+      "y": 90,
+      "w": 220,
+      "h": 76,
+      "summary": "Zero-trust public ingress terminating TLS at the edge with zero inbound firewall ports opened on the home network.",
+      "endpoints": [
+        "dashaun.cloud",
+        "api.dashaun.xyz",
+        "login.dashaun.xyz",
+        "*.dashaun.dev",
+        "agentrouter.dashaun.ai",
+        "grafana.dashaun.ai",
+        "*.dashaun.ai"
+      ],
+      "boundary": "Public Edge -> Outbound Tunnel Only",
+      "details": [
+        "All public HTTPS traffic terminates at Cloudflare Edge and travels over an outbound-only cloudflared connector into the Automation Environment.",
+        "Exact-match tunnel rules isolate AgentGateway (agentrouter.dashaun.ai) and Grafana (grafana.dashaun.ai) from wildcard Cloud Foundry application routes.",
+        "Private services like SonarQube and OTLP telemetry ports are explicitly excluded from the public tunnel."
+      ],
+      "deepLink": "/environments/automation.html"
+    },
+    {
+      "id": "tailscale",
+      "label": "Tailscale Private Mesh",
+      "shortLabel": "Tailscale Mesh",
+      "zone": "edge",
+      "status": "live",
+      "category": "mesh",
+      "x": 456,
+      "y": 90,
+      "w": 220,
+      "h": 76,
+      "summary": "Encrypted WireGuard overlay linking the Automation Environment, AI accelerator hosts, private OTLP collectors, and SonarQube.",
+      "endpoints": [
+        "Private Mesh Only (No Public Ingress)"
+      ],
+      "boundary": "Encrypted Private Overlay",
+      "details": [
+        "Bridges AgentGateway inside the KIND cluster to distributed vLLM and Ollama inference endpoints across heterogeneous local accelerators.",
+        "Carries private OTLP gRPC/HTTP telemetry from developer workstations and external lab hosts into the host Grafana LGTM stack.",
+        "Serves SonarQube CE exclusively over private HTTPS with mutual identity via Tailscale Serve and OIDC SSO."
+      ],
+      "deepLink": "/environments/ai-infrastructure.html"
+    },
+    {
+      "id": "physical-host",
+      "label": "Physical Host (Linux + Docker)",
+      "shortLabel": "Automation Host",
+      "zone": "automation",
+      "status": "live",
+      "category": "automation",
+      "x": 42,
+      "y": 234,
+      "w": 680,
+      "h": 412,
+      "isContainer": true,
+      "summary": "Dedicated bare-metal Linux server running Docker Engine and Compose to host the KIND cluster alongside durable host-level platform services.",
+      "endpoints": [
+        "Private LAN + Tailscale Mesh"
+      ],
+      "boundary": "Bare-Metal Host / Zero Inbound Ports",
+      "details": [
+        "Acts as the central workspace and automation host for CI/CD, Continuous Remediation (CR), and Continuous Migration (CM).",
+        "Separates stateless or rebuildable Kubernetes workloads inside KIND from durable host Docker Compose stacks (LGTM, SonarQube, local registry, tunnel connector).",
+        "Uses container-name DNS across shared Docker networks so tunnel origins survive container restarts and cluster rebuilds."
+      ],
+      "deepLink": "/environments/automation.html"
+    },
+    {
+      "id": "kind-cluster",
+      "label": "KIND Kubernetes Cluster",
+      "shortLabel": "KIND Cluster",
+      "zone": "automation",
+      "status": "live",
+      "category": "automation",
+      "x": 64,
+      "y": 284,
+      "w": 424,
+      "h": 342,
+      "isContainer": true,
+      "summary": "Multi-node Kubernetes-in-Docker cluster with Cilium CNI, Istio Gateway API, Cloud Foundry, and AgentGateway.",
+      "endpoints": [
+        "Control Plane + Multi-Node Workers"
+      ],
+      "boundary": "Cilium CNI / Default-Deny Workload Policies",
+      "details": [
+        "Runs Cilium for container networking and fine-grained Clusterwide and app-to-app network policies (default deny egress unless explicitly allowed).",
+        "Patches CoreDNS so in-cluster platform components resolve public system and app domains directly to the internal Istio Gateway.",
+        "Managed declaratively via a versioned control container image, Helmfile manifests, and automated post-install GitOps/entrypoint overlays."
+      ],
+      "deepLink": "/environments/automation.html#kind-cluster"
+    },
+    {
+      "id": "istio-gateway",
+      "label": "Istio Gateway API",
+      "shortLabel": "Istio Gateway",
+      "zone": "automation",
+      "status": "live",
+      "category": "automation",
+      "x": 86,
+      "y": 334,
+      "w": 176,
+      "h": 72,
+      "summary": "Kubernetes Gateway API ingress enforcing host-level HTTPRoute gating before forwarding traffic to Cloud Foundry Gorouter.",
+      "endpoints": [
+        "*.dashaun.xyz",
+        "*.dashaun.dev",
+        "*.dashaun.ai"
+      ],
+      "boundary": "L7 Host Gating + Internal TLS",
+      "details": [
+        "Receives tunneled HTTP traffic from cloudflared over the internal Docker bridge network.",
+        "Gates unknown hosts at the edge of the cluster while forwarding authorized platform domains to Gorouter over verified internal TLS."
+      ],
+      "deepLink": "/environments/automation.html#cloud-foundry"
+    },
+    {
+      "id": "agentgateway",
+      "label": "AgentGateway",
+      "shortLabel": "AgentGateway",
+      "zone": "automation",
+      "status": "live",
+      "category": "ai",
+      "x": 292,
+      "y": 334,
+      "w": 176,
+      "h": 72,
+      "summary": "Kubernetes-native AI gateway unifying local LLMs behind one OIDC-authenticated OpenAI-compatible endpoint.",
+      "endpoints": [
+        "agentrouter.dashaun.ai/v1"
+      ],
+      "boundary": "Strict OIDC JWT + CEL RBAC",
+      "details": [
+        "Validates caller tokens against the platform OIDC Identity Provider JWKS before routing any prompt or tool request.",
+        "Enforces per-user CEL authorization expressions separating direct LLM models from restricted virtual agent routes.",
+        "Emits per-model, per-app, and per-user token usage, TTFT, and TPOT metrics alongside OTLP traces directly to Grafana LGTM."
+      ],
+      "deepLink": "/environments/ai-infrastructure.html"
+    },
+    {
+      "id": "cloud-foundry",
+      "label": "Cloud Foundry (cf-for-k8s)",
+      "shortLabel": "Cloud Foundry",
+      "zone": "automation",
+      "status": "live",
+      "category": "cf",
+      "x": 86,
+      "y": 438,
+      "w": 382,
+      "h": 80,
+      "summary": "Full Cloud Foundry platform running on Kubernetes with Gorouter, UAA, Cloud Controller, OIDC SSO, Open WebUI, and Spring workloads.",
+      "endpoints": [
+        "api.dashaun.xyz",
+        "login.dashaun.xyz",
+        "uaa.dashaun.xyz",
+        "*.dashaun.dev",
+        "*.dashaun.ai"
+      ],
+      "boundary": "Multi-Domain PaaS / App Isolation",
+      "details": [
+        "Provides standard cf push developer workflows for Spring Boot, Spring AI, and containerized apps across dashaun.dev and dashaun.ai.",
+        "Hosts the shared OIDC Identity Provider issuing SSO tokens for Grafana, SonarQube, AgentGateway, and web applications.",
+        "Runs Open WebUI and live Spring reference applications wired directly to AgentGateway and OTLP observability."
+      ],
+      "deepLink": "/environments/automation.html#cloud-foundry"
+    },
+    {
+      "id": "backing-services",
+      "label": "Open Service Brokers & Data",
+      "shortLabel": "Backing Services",
+      "zone": "automation",
+      "status": "live",
+      "category": "cf",
+      "x": 86,
+      "y": 540,
+      "w": 382,
+      "h": 66,
+      "summary": "On-demand service brokers provisioning isolated PostgreSQL, Redis, RabbitMQ, S3-compatible object storage, and Vault secrets.",
+      "endpoints": [
+        "In-Cluster Service Network Only"
+      ],
+      "boundary": "App-Scoped Credentials + Cilium Egress",
+      "details": [
+        "Implements Open Service Broker APIs so Cloud Foundry apps bind databases, caches, queues, and secret stores cleanly via VCAP_SERVICES.",
+        "Per-instance PostgreSQL roles and secrets are stored in Vault and injected without hardcoding credentials in repositories."
+      ],
+      "deepLink": "/environments/automation.html#cloud-foundry"
+    },
+    {
+      "id": "lgtm",
+      "label": "Grafana LGTM Stack",
+      "shortLabel": "Grafana LGTM",
+      "zone": "automation",
+      "status": "live",
+      "category": "observability",
+      "x": 512,
+      "y": 284,
+      "w": 190,
+      "h": 100,
+      "summary": "Durable host-level observability stack combining Grafana, Loki, Prometheus/Mimir, Tempo, and Pyroscope.",
+      "endpoints": [
+        "grafana.dashaun.ai (OIDC SSO)",
+        "Private OTLP gRPC & HTTP"
+      ],
+      "boundary": "Public UI (SSO) / Private OTLP Ingest",
+      "details": [
+        "Runs outside KIND in Docker Compose with persistent volumes so telemetry history survives full Kubernetes cluster rebuilds.",
+        "Ingests OTLP from Cloud Foundry apps (via explicit Cilium egress policy), AgentGateway, and external lab hosts over private networking.",
+        "Ships versioned dashboards for Spring Boot Applications, AgentRouter Token Usage, and CLI Agent Token & Quota Tracking."
+      ],
+      "deepLink": "/environments/automation.html#lgtm"
+    },
+    {
+      "id": "sonarqube",
+      "label": "SonarQube CE",
+      "shortLabel": "SonarQube CE",
+      "zone": "automation",
+      "status": "live",
+      "category": "observability",
+      "x": 512,
+      "y": 404,
+      "w": 190,
+      "h": 100,
+      "summary": "Static code analysis and quality gate server backed by persistent PostgreSQL behind oauth2-proxy and OIDC SSO.",
+      "endpoints": [
+        "Private Tailscale HTTPS Only"
+      ],
+      "boundary": "Tailscale Only + OIDC PKCE SSO",
+      "details": [
+        "Deployed as an independent host-level Docker Compose stack with persistent PostgreSQL storage.",
+        "Protected by oauth2-proxy authenticating via PKCE against the shared Cloud Foundry OIDC Identity Provider.",
+        "Never exposed to the public internet; powers Continuous Remediation and automated Spring upgrade verification pipelines."
+      ],
+      "deepLink": "/environments/automation.html#sonarqube"
+    },
+    {
+      "id": "registries",
+      "label": "Container & Artifact Cache",
+      "shortLabel": "Registry & Cache",
+      "zone": "automation",
+      "status": "live",
+      "category": "automation",
+      "x": 512,
+      "y": 524,
+      "w": 190,
+      "h": 102,
+      "summary": "Local OCI container registry for Cloud Foundry app stacks plus Nexus artifact proxy caching upstream Maven dependencies.",
+      "endpoints": [
+        "Private LAN & KIND Bridge Only"
+      ],
+      "boundary": "Internal Build Infrastructure",
+      "details": [
+        "Serves custom Cloud Foundry Linux stack images directly to KIND containerd nodes for fast, reliable staging.",
+        "Proxies and caches Maven and OpenRewrite artifact repositories locally to speed up builds and automated recipe runs."
+      ],
+      "deepLink": "/environments/automation.html#physical-host"
+    },
+    {
+      "id": "ai-pool",
+      "label": "AI Infrastructure",
+      "shortLabel": "AI Infrastructure",
+      "zone": "ai",
+      "status": "live",
+      "category": "ai",
+      "x": 770,
+      "y": 78,
+      "w": 390,
+      "h": 274,
+      "isContainer": true,
+      "summary": "Heterogeneous local AI inference fabric spanning NVIDIA DGX Spark, RTX 5090, RTX 4090, AMD Ryzen AI Max+ PRO, and Apple Silicon.",
+      "endpoints": [
+        "Routed via agentrouter.dashaun.ai"
+      ],
+      "boundary": "Private Tailscale Backends (No Quantities Published)",
+      "details": [
+        "Matches workload profiles to accelerator strengths: distributed unified memory for large vision/reasoning models, discrete CUDA GPUs for low-latency coding and media generation, and unified-memory ROCm/MLX nodes for concurrent inference.",
+        "All chat-capable models register cleanly as AgentgatewayModel resources so applications switch models with a single string change.",
+        "Zero third-party cloud API dependency for local agent workflows, Spring AI demos, and privacy-sensitive tasks."
+      ],
+      "deepLink": "/environments/ai-infrastructure.html"
+    },
+    {
+      "id": "vllm-fleet",
+      "label": "vLLM Serving Pool",
+      "shortLabel": "vLLM (CUDA / ROCm / DGX)",
+      "zone": "ai",
+      "status": "live",
+      "category": "ai",
+      "x": 792,
+      "y": 134,
+      "w": 346,
+      "h": 88,
+      "summary": "OpenAI-compatible vLLM engines serving DeepSeek-V4-Flash-Vision-Exp, qwen3.8-27b, and Qwen4-35B-A3B.",
+      "endpoints": [
+        "DeepSeek-V4-Flash-Vision-Exp",
+        "qwen3.8-27b",
+        "Qwen4-35B-A3B"
+      ],
+      "boundary": "OpenAI-Compatible /v1 over Tailscale",
+      "details": [
+        "Runs across NVIDIA DGX Spark (high-speed QSFP interconnect), NVIDIA RTX 5090, and AMD Ryzen AI Max+ PRO hardware.",
+        "Delivers long-context vision, reasoning, and fast coding inference to Open WebUI, Spring AI services, and CLI coding agents."
+      ],
+      "deepLink": "/environments/ai-infrastructure.html#models"
+    },
+    {
+      "id": "ollama-fleet",
+      "label": "Ollama & MLX Pool",
+      "shortLabel": "Ollama / MLX + Media",
+      "zone": "ai",
+      "status": "live",
+      "category": "ai",
+      "x": 792,
+      "y": 244,
+      "w": 346,
+      "h": 88,
+      "summary": "Apple Silicon MLX inference via Ollama plus RTX 4090 generative media pipelines.",
+      "endpoints": [
+        "qwen3.6:35b-mlx",
+        "gemma4:31b-mlx",
+        "inkling-2-mini:latest",
+        "muse-glimmer:30b-mlx"
+      ],
+      "boundary": "Ollama /v1 + Local MCP over Tailscale",
+      "details": [
+        "Serves thinking, vision, tool-calling, lightweight, and creative MLX models on unified-memory Apple Silicon hosts.",
+        "Pairs with an RTX 4090 workstation node dedicated to local image, audio, and video generation MCP pipelines."
+      ],
+      "deepLink": "/environments/ai-infrastructure.html#models"
+    },
+    {
+      "id": "k11-fd1",
+      "label": "K11 Environment (FD1)",
+      "shortLabel": "K11 Cluster (FD1)",
+      "zone": "k11",
+      "status": "construction",
+      "category": "construction",
+      "x": 770,
+      "y": 392,
+      "w": 390,
+      "h": 116,
+      "summary": "Under Construction: GMKtec NucBox K11 mini-PC cluster with 2.5 GbE switching and shared NAS forming Failure Domain 1.",
+      "endpoints": [
+        "Target: ESXi 8 + vCenter 8 + Cloud Foundry"
+      ],
+      "boundary": "Failure Domain 1 (Staging)",
+      "details": [
+        "Dedicated 2.5 GbE switch staged with shared NAS storage for Failure Domain 1 virtualization workloads.",
+        "Next milestone: ESXi 8 bring-up across K11 hosts, VLAN segmentation, and vCenter 8 cluster onboarding.",
+        "Designed to run Cloud Foundry / Tanzu Platform OSS and active-active GemFire paired with Failure Domain 2."
+      ],
+      "deepLink": "/environments/k11.html"
+    },
+    {
+      "id": "nuc-fd2",
+      "label": "NUC Environment (FD2)",
+      "shortLabel": "NUC Cluster (FD2)",
+      "zone": "nuc",
+      "status": "construction",
+      "category": "construction",
+      "x": 770,
+      "y": 530,
+      "w": 390,
+      "h": 116,
+      "summary": "Under Construction: Intel NUC ESXi 8 cluster with independent shared NAS storage forming Failure Domain 2.",
+      "endpoints": [
+        "ESXi 8 Installed / vCenter Onboarding Next"
+      ],
+      "boundary": "Failure Domain 2 (Hypervisor Installed)",
+      "details": [
+        "Hardware memory and dual-drive upgrades completed and ESXi 8 UEFI installation finished across cluster nodes.",
+        "Paired with independent NAS storage to keep compute and storage faults isolated from Failure Domain 1.",
+        "Next milestone: vCenter 8 integration, shared datastores, and cross-domain active-active failover testing."
+      ],
+      "deepLink": "/environments/nuc.html"
+    }
+  ],
+  "links": [
+    {
+      "id": "l-cf-istio",
+      "from": "cloudflare",
+      "to": "istio-gateway",
+      "flows": ["all", "ingress"],
+      "type": "ingress",
+      "label": "HTTPS Tunnel -> CF Domains",
+      "path": "M 174 166 C 174 236, 174 260, 174 334"
+    },
+    {
+      "id": "l-cf-agw",
+      "from": "cloudflare",
+      "to": "agentgateway",
+      "flows": ["all", "ai"],
+      "type": "ai",
+      "label": "agentrouter.dashaun.ai",
+      "path": "M 244 166 C 244 236, 380 248, 380 334"
+    },
+    {
+      "id": "l-cf-lgtm",
+      "from": "cloudflare",
+      "to": "lgtm",
+      "flows": ["all", "telemetry"],
+      "type": "telemetry",
+      "label": "grafana.dashaun.ai (SSO)",
+      "path": "M 290 166 C 324 214, 606 212, 606 284"
+    },
+    {
+      "id": "l-istio-cf",
+      "from": "istio-gateway",
+      "to": "cloud-foundry",
+      "flows": ["all", "ingress"],
+      "type": "ingress",
+      "label": "Internal TLS -> Gorouter",
+      "path": "M 174 406 L 174 438"
+    },
+    {
+      "id": "l-cf-services",
+      "from": "cloud-foundry",
+      "to": "backing-services",
+      "flows": ["all", "ingress"],
+      "type": "ingress",
+      "label": "OSB Bindings + Vault",
+      "path": "M 277 518 L 277 540"
+    },
+    {
+      "id": "l-cf-agw",
+      "from": "cloud-foundry",
+      "to": "agentgateway",
+      "flows": ["all", "ai"],
+      "type": "ai",
+      "label": "OIDC JWKS + Spring AI",
+      "path": "M 380 438 L 380 406"
+    },
+    {
+      "id": "l-agw-tailscale",
+      "from": "agentgateway",
+      "to": "tailscale",
+      "flows": ["all", "ai"],
+      "type": "ai",
+      "label": "Encrypted Mesh Egress",
+      "path": "M 412 334 C 412 246, 520 226, 520 166"
+    },
+    {
+      "id": "l-ts-vllm",
+      "from": "tailscale",
+      "to": "vllm-fleet",
+      "flows": ["all", "ai"],
+      "type": "ai",
+      "label": "OpenAI /v1 (vLLM)",
+      "path": "M 676 120 C 734 120, 742 178, 792 178"
+    },
+    {
+      "id": "l-ts-ollama",
+      "from": "tailscale",
+      "to": "ollama-fleet",
+      "flows": ["all", "ai"],
+      "type": "ai",
+      "label": "Ollama / MLX /v1",
+      "path": "M 676 142 C 742 142, 742 288, 792 288"
+    },
+    {
+      "id": "l-agw-lgtm",
+      "from": "agentgateway",
+      "to": "lgtm",
+      "flows": ["all", "ai", "telemetry"],
+      "type": "telemetry",
+      "label": "OTLP + Token Metrics",
+      "path": "M 468 362 C 490 362, 490 334, 512 334"
+    },
+    {
+      "id": "l-cf-lgtm",
+      "from": "cloud-foundry",
+      "to": "lgtm",
+      "flows": ["all", "telemetry"],
+      "type": "telemetry",
+      "label": "App OTLP Telemetry",
+      "path": "M 468 462 C 492 462, 492 364, 512 364"
+    },
+    {
+      "id": "l-ts-sonar",
+      "from": "tailscale",
+      "to": "sonarqube",
+      "flows": ["all", "quality"],
+      "type": "quality",
+      "label": "Private HTTPS + OIDC",
+      "path": "M 642 166 C 642 224, 728 240, 728 454 C 728 454, 714 454, 702 454"
+    },
+    {
+      "id": "l-cf-sonar",
+      "from": "cloud-foundry",
+      "to": "sonarqube",
+      "flows": ["all", "quality"],
+      "type": "quality",
+      "label": "OIDC Token Issuer",
+      "path": "M 468 486 C 490 486, 490 462, 512 462"
+    },
+    {
+      "id": "l-reg-cf",
+      "from": "registries",
+      "to": "cloud-foundry",
+      "flows": ["all", "ingress"],
+      "type": "ingress",
+      "label": "App Stacks & Artifacts",
+      "path": "M 512 562 C 488 562, 488 504, 468 504"
+    },
+    {
+      "id": "l-cf-k11",
+      "from": "cloudflare",
+      "to": "k11-fd1",
+      "flows": ["all", "planned"],
+      "type": "planned",
+      "dashed": true,
+      "label": "Planned Active-Active Failover",
+      "path": "M 316 112 C 460 52, 740 32, 740 448 C 740 448, 754 448, 770 448"
+    },
+    {
+      "id": "l-k11-nuc",
+      "from": "k11-fd1",
+      "to": "nuc-fd2",
+      "flows": ["all", "planned"],
+      "type": "planned",
+      "dashed": true,
+      "label": "vCenter 8 + GemFire Active-Active",
+      "path": "M 965 508 L 965 530"
+    }
+  ]
+}

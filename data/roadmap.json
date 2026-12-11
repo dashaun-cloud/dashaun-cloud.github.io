@@ -1,0 +1,107 @@
+{
+  "updated": "2026-12-11",
+  "phases": [
+    {
+      "id": "live",
+      "title": "Live Today",
+      "status": "complete",
+      "summary": "Production homelab foundation serving live Cloud Foundry workloads, unified local AI inference, observability, and static analysis.",
+      "items": [
+        {
+          "title": "Automation Environment & KIND Cluster",
+          "environment": "Automation",
+          "detail": "Dedicated physical Linux host running Docker Engine, multi-node KIND with Cilium CNI, Istio Gateway API, and zero-port Cloudflare Tunnel ingress."
+        },
+        {
+          "title": "Cloud Foundry (cf-for-k8s) Multi-Domain PaaS",
+          "environment": "Automation",
+          "detail": "Live system API at api.dashaun.xyz, app routes on *.dashaun.dev and *.dashaun.ai, shared OIDC SSO Identity Provider, and Open Service Brokers."
+        },
+        {
+          "title": "AgentGateway + Heterogeneous AI Infrastructure",
+          "environment": "AI Infrastructure",
+          "detail": "Unified OpenAI-compatible gateway at agentrouter.dashaun.ai with strict OIDC JWT auth, per-user RBAC, and 7 live models across NVIDIA, AMD, and Apple Silicon."
+        },
+        {
+          "title": "Durable Grafana LGTM Observability Stack",
+          "environment": "Automation",
+          "detail": "Host-level Docker Compose LGTM stack surviving cluster rebuilds, private OTLP ingest, OIDC-protected grafana.dashaun.ai, and token/Spring Boot dashboards."
+        },
+        {
+          "title": "SonarQube CE with Private Tailscale SSO",
+          "environment": "Automation",
+          "detail": "Persistent PostgreSQL-backed SonarQube behind oauth2-proxy and OIDC PKCE SSO, isolated strictly to the private Tailscale mesh."
+        }
+      ]
+    },
+    {
+      "id": "now",
+      "title": "In Progress (Now)",
+      "status": "active",
+      "summary": "Commissioning both x86 virtualization failure domains and publishing continuous lab documentation.",
+      "items": [
+        {
+          "title": "NUC Environment (Failure Domain 2) vCenter & Storage Wiring",
+          "environment": "NUC (FD2)",
+          "detail": "ESXi 8 UEFI installs completed across cluster nodes; wiring VLAN segmentation, shared NAS datastores, and vCenter 8 management."
+        },
+        {
+          "title": "K11 Environment (Failure Domain 1) ESXi 8 Bring-Up",
+          "environment": "K11 (FD1)",
+          "detail": "2.5 GbE switching staged; validating UEFI boot, 2.5 GbE NIC drivers, and rolling ESXi 8 across the GMKtec NucBox K11 hosts."
+        },
+        {
+          "title": "dashaun.cloud Live Architecture Showcase",
+          "environment": "Documentation",
+          "detail": "JBake static site with interactive drill-down diagrams, automated CI/CD publishing, and physical hardware photography gallery."
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "Next Up",
+      "status": "planned",
+      "summary": "Multi-domain platform automation, active-active data resilience, and continuous Spring remediation.",
+      "items": [
+        {
+          "title": "Dual-Failure-Domain Cloud Foundry / Tanzu Platform OSS",
+          "environment": "K11 + NUC",
+          "detail": "Deploy Cloud Foundry across both FD1 (K11) and FD2 (NUC) under vCenter 8 with Cloudflare edge routing across healthy domains."
+        },
+        {
+          "title": "Active-Active GemFire Data Plane",
+          "environment": "K11 + NUC",
+          "detail": "Replicate stateful Spring application data across both failure domains to demonstrate live region evacuation and zero-downtime failover."
+        },
+        {
+          "title": "Continuous Remediation & Migration Control Plane",
+          "environment": "Automation",
+          "detail": "Expand Spring Boot + Spring AI orchestration on the Automation Environment to automate dependency patching, OpenRewrite upgrades, and SonarQube verification."
+        }
+      ]
+    },
+    {
+      "id": "horizon",
+      "title": "Horizon",
+      "status": "planned",
+      "summary": "Scale-to-zero edge compute, broader Spring portfolio reference apps, and live failure-injection demos.",
+      "items": [
+        {
+          "title": "KEDA Scale-to-Zero & Edge Compute Pool",
+          "environment": "Automation",
+          "detail": "Event-driven autoscaling for Spring workloads alongside dedicated ARM edge nodes."
+        },
+        {
+          "title": "Full Spring Portfolio Live Reference Implementations",
+          "environment": "Cloud Foundry",
+          "detail": "Publicly demonstrable production-style reference apps covering Spring Boot 4, Spring AI, Spring Modulith, Spring Security, and Observability."
+        },
+        {
+          "title": "Automated Chaos & Failure-Domain Evacuation Demos",
+          "environment": "K11 + NUC",
+          "detail": "Repeatable live-presentation scripts demonstrating dual-ISP resilience and full failure-domain drain without dropping traffic."
+        }
+      ]
+    }
+  ]
+}

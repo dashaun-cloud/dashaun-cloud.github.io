@@ -1,0 +1,114 @@
+{
+  "updated": "2026-12-11",
+  "gateway": {
+    "endpoint": "https://agentrouter.dashaun.ai/v1",
+    "protocol": "OpenAI-Compatible Chat Completions & Streaming",
+    "auth": "Strict OIDC JWT + Per-User CEL RBAC",
+    "observability": "Prometheus Token/TTFT/TPOT Metrics + OTLP Traces in Grafana LGTM"
+  },
+  "accelerators": [
+    {
+      "id": "dgx-spark",
+      "name": "NVIDIA DGX Spark",
+      "vendor": "NVIDIA",
+      "architecture": "Grace Blackwell Unified Memory + High-Speed QSFP Interconnect",
+      "runtime": "vLLM (Distributed Pipeline Parallel)",
+      "role": "Primary long-context reasoning and vision workhorse for multi-step coding agents and interactive workflows.",
+      "tags": ["Unified Memory", "QSFP Fabric"]
+    },
+    {
+      "id": "rtx-5090",
+      "name": "NVIDIA GeForce RTX 5090",
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell Discrete CUDA GPU",
+      "runtime": "vLLM (OpenAI-Compatible)",
+      "role": "Low-latency vision-language and fast developer coding inference for live demos and rapid iterations.",
+      "tags": ["CUDA", "Low Latency"]
+    },
+    {
+      "id": "amd-ryzen-ai-max",
+      "name": "AMD Ryzen AI Max+ PRO (Radeon 8065S)",
+      "vendor": "AMD",
+      "architecture": "High-Capacity Unified Memory APU",
+      "runtime": "vLLM (ROCm)",
+      "role": "High-capacity MoE model hosting and parallel AI inference capacity.",
+      "tags": ["Unified Memory", "ROCm"]
+    },
+    {
+      "id": "apple-silicon",
+      "name": "Apple Silicon (M-Series)",
+      "vendor": "Apple",
+      "architecture": "Unified Memory Architecture (Metal / MLX)",
+      "runtime": "Ollama (MLX)",
+      "role": "Quiet, power-efficient local inference for thinking, vision, tool-calling, embeddings, and creative models.",
+      "tags": ["Unified Memory", "Metal"]
+    },
+    {
+      "id": "rtx-4090",
+      "name": "NVIDIA GeForce RTX 4090",
+      "vendor": "NVIDIA",
+      "architecture": "Ada Lovelace Discrete CUDA GPU",
+      "runtime": "ComfyUI + Spring AI MCP",
+      "role": "Dedicated local generative media pipeline for image, audio, and video synthesis.",
+      "tags": ["CUDA", "Generative Media"]
+    }
+  ],
+  "models": [
+    {
+      "id": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+      "displayName": "DeepSeek V4 Flash Vision",
+      "provider": "vLLM (OpenAI-Compatible)",
+      "acceleratorType": "NVIDIA DGX Spark",
+      "capabilities": ["vision", "reasoning", "coding", "tools"],
+      "role": "Flagship fleet default for complex architecture analysis, agentic workflows, and multimodal understanding."
+    },
+    {
+      "id": "qwen3.8-27b",
+      "displayName": "Qwen 3.8 27B",
+      "provider": "vLLM (OpenAI-Compatible)",
+      "acceleratorType": "NVIDIA GeForce RTX 5090",
+      "capabilities": ["vision", "coding", "fast"],
+      "role": "High-speed vision and code assistant used in live Spring AI demos and rapid developer tasks."
+    },
+    {
+      "id": "Qwen4-35B-A3B",
+      "displayName": "Qwen 4 35B-A3B (MoE)",
+      "provider": "vLLM (OpenAI-Compatible)",
+      "acceleratorType": "AMD Ryzen AI Max+ PRO",
+      "capabilities": ["reasoning", "coding", "tools"],
+      "role": "Sparse Mixture-of-Experts model delivering strong throughput on unified-memory ROCm hardware."
+    },
+    {
+      "id": "qwen3.6:35b-mlx",
+      "displayName": "Qwen 3.6 35B MLX",
+      "provider": "Ollama (MLX)",
+      "acceleratorType": "Apple Silicon",
+      "capabilities": ["reasoning", "coding"],
+      "role": "Unified-memory Apple Silicon reasoning model routed directly through AgentGateway."
+    },
+    {
+      "id": "gemma4:31b-mlx",
+      "displayName": "Gemma 4 31B MLX",
+      "provider": "Ollama (MLX)",
+      "acceleratorType": "Apple Silicon",
+      "capabilities": ["vision", "reasoning", "tools"],
+      "role": "Multimodal thinking and tool-use model with extended context support."
+    },
+    {
+      "id": "inkling-2-mini:latest",
+      "displayName": "Inkling 2 Mini",
+      "provider": "Ollama",
+      "acceleratorType": "Apple Silicon",
+      "capabilities": ["fast"],
+      "role": "Compact, low-latency model for quick classification, summarization, and lightweight automation."
+    },
+    {
+      "id": "muse-glimmer:30b-mlx",
+      "displayName": "Muse Glimmer 30B MLX",
+      "provider": "Ollama (MLX)",
+      "acceleratorType": "Apple Silicon",
+      "capabilities": ["creative", "reasoning"],
+      "role": "Long-form creative and drafting model available on demand via the unified gateway."
+    }
+  ]
+}

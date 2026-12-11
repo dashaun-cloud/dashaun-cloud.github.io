@@ -1,0 +1,46 @@
+{
+  "updated": "2026-12-11",
+  "safetyNote": "All published hardware photos are scrubbed of EXIF/GPS metadata, serial numbers, MAC stickers, and private network labels.",
+  "items": [
+    {
+      "id": "downstairs-ai-rack",
+      "title": "AI Accelerator Rack & Interconnect",
+      "environment": "AI Infrastructure",
+      "status": "placeholder",
+      "src": "",
+      "alt": "Placeholder for physical hardware photo of the AI accelerator rack and high-speed QSFP cabling",
+      "caption": "Rack-mounted AI accelerators connected via high-speed QSFP mesh and dedicated 2.5 GbE switching.",
+      "slotHint": "Drop scrubbed photo at assets/img/hardware/ai-rack.webp and update assets/data/gallery.json"
+    },
+    {
+      "id": "automation-bay",
+      "title": "Automation Environment Rack Bay",
+      "environment": "Automation Environment",
+      "status": "placeholder",
+      "src": "",
+      "alt": "Placeholder for physical hardware photo of the Automation Environment rack bay",
+      "caption": "Physical host running Docker Engine, KIND Kubernetes, Cloud Foundry, AgentGateway, Grafana LGTM, and SonarQube CE.",
+      "slotHint": "Drop scrubbed photo at assets/img/hardware/automation-bay.webp and update assets/data/gallery.json"
+    },
+    {
+      "id": "k11-cluster-stack",
+      "title": "K11 Cluster (Failure Domain 1)",
+      "environment": "K11 Environment",
+      "status": "placeholder",
+      "src": "",
+      "alt": "Placeholder for physical hardware photo of the GMKtec NucBox K11 cluster and 2.5 GbE switch",
+      "caption": "Compact GMKtec NucBox K11 nodes staged alongside shared NAS storage and 2.5 GbE switching for Failure Domain 1.",
+      "slotHint": "Drop scrubbed photo at assets/img/hardware/k11-cluster.webp and update assets/data/gallery.json"
+    },
+    {
+      "id": "nuc-cluster-stack",
+      "title": "NUC Cluster (Failure Domain 2)",
+      "environment": "NUC Environment",
+      "status": "placeholder",
+      "src": "",
+      "alt": "Placeholder for physical hardware photo of the Intel NUC ESXi 8 cluster and NAS",
+      "caption": "Intel NUC virtualization nodes fitted with dual drives and running ESXi 8 for Failure Domain 2.",
+      "slotHint": "Drop scrubbed photo at assets/img/hardware/nuc-cluster.webp and update assets/data/gallery.json"
+    }
+  ]
+}

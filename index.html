@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dashaun.cloud | Live Homelab Architecture</title>
+  <meta name="description" content="Interactive architecture diagrams, live AI model routing, Cloud Foundry on KIND, observability, and homelab roadmap for dashaun.cloud.">
+  <link rel="canonical" href="https://dashaun.cloud/">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('dashaun-cloud-theme');
+      if (t === 'dark' || t === 'light') {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    })();
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="18" height="7" rx="1.5"/>
+          <path d="M10 6.5h4M6.5 10v4M17.5 10v4"/>
+        </svg>
+      </span>
+      <span>dashaun.cloud</span>
+    </a>
+
+    <nav class="site-nav" data-site-nav aria-label="Primary navigation">
+      <a href="/" aria-current="page">Topology</a>
+      <a href="/environments/automation.html">Automation</a>
+      <a href="/environments/ai-infrastructure.html">AI Infrastructure</a>
+      <a href="/environments/k11.html">K11 (FD1)</a>
+      <a href="/environments/nuc.html">NUC (FD2)</a>
+      <a href="/roadmap.html">Roadmap</a>
+      <a href="/gallery.html">Hardware</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-sm" data-theme-toggle aria-label="Toggle color theme">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <span data-theme-label>Dark Mode</span>
+      </button>
+      <button type="button" class="btn btn-sm nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation menu">
+        Menu
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="hero-band">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Connected Homelab Architecture</h1>
+        <p class="hero-lead">
+          A live, interactive blueprint of DaShaun's personal cloud: Cloud Foundry on KIND, unified local AI inference through AgentGateway, durable Grafana LGTM observability, private SonarQube quality gates, and dual failure domains under construction.
+        </p>
+      </div>
+      <div class="hero-meta-strip">
+        <span class="badge badge-live">2 Environments Live</span>
+        <span class="badge badge-construction">2 Under Construction</span>
+        <span class="meta-pill">Snapshot: <span class="mono">2026-12-11</span></span>
+      </div>
+    </div>
+
+    <div class="topology-studio" data-topology-studio data-topology-url="/data/topology.json">
+      <div class="topology-toolbar">
+        <div class="flow-tabs" data-flow-tabs role="group" aria-label="Architecture flow views"></div>
+        <div class="toolbar-controls">
+          <button type="button" class="btn btn-sm" data-anim-toggle aria-pressed="false">Pause Flow</button>
+          <button type="button" class="btn btn-primary btn-sm" data-present-toggle title="Toggle fullscreen presentation view (Shortcut: P)">Present</button>
+        </div>
+      </div>
+
+      <div class="flow-caption">
+        <span data-flow-caption>Loading live connected architecture...</span>
+        <span class="flow-hint">Click any node to inspect details and connected hops. Press <kbd class="mono">P</kbd> to present.</span>
+      </div>
+
+      <div class="topology-workspace">
+        <div class="topology-canvas" data-topology-canvas>
+          <p style="padding:1.5rem;">Rendering interactive architecture diagram...</p>
+        </div>
+        <aside class="inspector-panel" data-inspector aria-live="polite">
+          <p>Select any component in the diagram to drill down into endpoints, security boundaries, and connections.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="environments">
+  <div class="wrap">
+    <div class="section-header">
+      <div>
+        <h2>Environments</h2>
+        <p>Every environment plays a dedicated role and links back to the central automation, identity, observability, and AI routing backbone.</p>
+      </div>
+      <a class="btn" href="/roadmap.html">View Full Roadmap &rarr;</a>
+    </div>
+
+    <div class="env-showcase">
+      <article class="env-panel env-panel--wide">
+        <div class="env-panel-top">
+          <h3>Automation Environment</h3>
+          <span class="badge badge-live">Live Today</span>
+        </div>
+        <p>
+          Dedicated physical Linux host running Docker Engine and Compose alongside a multi-node KIND Kubernetes cluster. Hosts Cloud Foundry (<code class="mono">api.dashaun.xyz</code>, <code class="mono">*.dashaun.dev</code>, <code class="mono">*.dashaun.ai</code>), Istio Gateway API, Cilium CNI, AgentGateway, durable Grafana LGTM (<code class="mono">grafana.dashaun.ai</code>), and private SonarQube CE.
+        </p>
+        <div class="env-spec-row">
+          <span class="spec-chip">KIND + Cilium</span>
+          <span class="spec-chip">Cloud Foundry (cf-for-k8s)</span>
+          <span class="spec-chip">AgentGateway</span>
+          <span class="spec-chip">Grafana LGTM</span>
+          <span class="spec-chip">SonarQube CE</span>
+          <span class="spec-chip">Cloudflare Tunnel</span>
+        </div>
+        <div class="env-panel-foot">
+          <span class="mono" style="font-size:0.8rem;color:var(--ink-subtle);">Zero inbound firewall ports</span>
+          <a class="btn btn-primary btn-sm" href="/environments/automation.html">Inspect Cutaway &rarr;</a>
+        </div>
+      </article>
+
+      <article class="env-panel env-panel--tall">
+        <div class="env-panel-top">
+          <h3>AI Infrastructure</h3>
+          <span class="badge badge-live">Live Today</span>
+        </div>
+        <p>
+          Heterogeneous local accelerator pool behind <code class="mono">agentrouter.dashaun.ai</code>. Combines NVIDIA DGX Spark, RTX 5090, RTX 4090, AMD Ryzen AI Max+ PRO, and Apple Silicon behind OIDC JWT auth and per-user RBAC.
+        </p>
+        <div class="env-spec-row">
+          <span class="spec-chip">7 Routed LLMs</span>
+          <span class="spec-chip">vLLM + Ollama MLX</span>
+          <span class="spec-chip">OIDC JWT + RBAC</span>
+          <span class="spec-chip">OTLP Token Metrics</span>
+        </div>
+        <div class="env-panel-foot">
+          <span class="mono" style="font-size:0.8rem;color:var(--ink-subtle);">Accelerator types published; quantities private</span>
+          <a class="btn btn-primary btn-sm" href="/environments/ai-infrastructure.html">Explore Models &rarr;</a>
+        </div>
+      </article>
+
+      <article class="env-panel env-panel--half">
+        <div class="env-panel-top">
+          <h3>K11 Environment (Failure Domain 1)</h3>
+          <span class="badge badge-construction">Under Construction</span>
+        </div>
+        <p>
+          GMKtec NucBox K11 mini-PC cluster paired with 2.5 GbE switching and dedicated shared NAS storage. Staging ESXi 8 under vCenter 8 to host one half of a dual-failure-domain Cloud Foundry and active-active GemFire deployment.
+        </p>
+        <div class="env-spec-row">
+          <span class="spec-chip">GMKtec NucBox K11</span>
+          <span class="spec-chip">2.5 GbE Fabric</span>
+          <span class="spec-chip">ESXi 8 Target</span>
+          <span class="spec-chip">Failure Domain 1</span>
+        </div>
+        <div class="env-panel-foot">
+          <span class="mono" style="font-size:0.8rem;color:var(--ink-subtle);">Next: ESXi 8 bring-up</span>
+          <a class="btn btn-sm" href="/environments/k11.html">View Status &rarr;</a>
+        </div>
+      </article>
+
+      <article class="env-panel env-panel--half">
+        <div class="env-panel-top">
+          <h3>NUC Environment (Failure Domain 2)</h3>
+          <span class="badge badge-construction">Under Construction</span>
+        </div>
+        <p>
+          Intel NUC virtualization cluster with independent shared NAS storage. Hardware drive/RAM upgrades and ESXi 8 UEFI installs are complete across cluster nodes; wiring VLANs, shared datastores, and vCenter 8 next.
+        </p>
+        <div class="env-spec-row">
+          <span class="spec-chip">Intel NUC Cluster</span>
+          <span class="spec-chip">ESXi 8 Installed</span>
+          <span class="spec-chip">Independent NAS</span>
+          <span class="spec-chip">Failure Domain 2</span>
+        </div>
+        <div class="env-panel-foot">
+          <span class="mono" style="font-size:0.8rem;color:var(--ink-subtle);">Next: vCenter &amp; datastores</span>
+          <a class="btn btn-sm" href="/environments/nuc.html">View Status &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-models-root>
+  <div class="wrap">
+    <div class="section-header">
+      <div>
+        <h2>Live Models via AgentGateway</h2>
+        <p>Every Spring AI service, Open WebUI session, and CLI coding agent targets <code class="mono">https://agentrouter.dashaun.ai/v1</code> with OIDC JWT verification and full token telemetry in Grafana.</p>
+      </div>
+      <a class="btn" href="/environments/ai-infrastructure.html">Full AI Infrastructure &rarr;</a>
+    </div>
+
+    <div class="catalog-controls">
+      <div class="filter-pills" data-model-filters></div>
+      <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <span class="mono" style="font-size:0.82rem;color:var(--ink-subtle);" data-model-count></span>
+        <input type="search" class="search-input" data-model-search placeholder="Filter models or accelerators..." aria-label="Filter available AI models">
+      </div>
+    </div>
+
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Model &amp; Gateway ID</th>
+            <th>Serving Engine</th>
+            <th>Accelerator Type</th>
+            <th>Capabilities</th>
+            <th>Primary Role</th>
+          </tr>
+        </thead>
+        <tbody data-model-tbody>
+          <tr><td colspan="5">Loading live model catalog...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-header">
+      <div>
+        <h2>Physical Hardware Gallery</h2>
+        <p>Real homelab photography slots ready for scrubbed rack and cluster shots as hardware moves into permanent bays.</p>
+      </div>
+      <a class="btn" href="/gallery.html">Open Gallery &rarr;</a>
+    </div>
+    <div class="gallery-grid" data-gallery-root data-gallery-limit="2"></div>
+  </div>
+</section>
+
+</main>
+
+<dialog class="lightbox" data-lightbox aria-label="Hardware photo preview">
+  <div class="lightbox-inner">
+    <img src="" alt="">
+    <div class="lightbox-bar">
+      <strong data-lightbox-title></strong>
+      <button type="button" class="btn btn-sm" data-lightbox-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong style="color:var(--ink);font-family:var(--font-display);">dashaun.cloud</strong>
+      <p style="margin:0.35rem 0 0;font-size:0.88rem;">
+        Living homelab architecture by DaShaun Carter. Built with JBake, published via GitHub Actions to GitHub Pages.
+        Public DNS only; private IPs, internal hostnames, hardware counts, and machine identifiers are intentionally omitted.
+      </p>
+    </div>
+    <div class="footer-links">
+      <a href="/environments/automation.html">Automation</a>
+      <a href="/environments/ai-infrastructure.html">AI Infrastructure</a>
+      <a href="/environments/k11.html">K11 (FD1)</a>
+      <a href="/environments/nuc.html">NUC (FD2)</a>
+      <a href="/roadmap.html">Roadmap</a>
+      <a href="/gallery.html">Hardware</a>
+      <a href="https://dashaun.com" target="_blank" rel="noopener">dashaun.com</a>
+      <a href="https://github.com/dashaun-cloud" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/lab-viz.js" defer></script>
+</body>
+</html>
