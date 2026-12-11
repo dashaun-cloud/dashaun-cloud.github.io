@@ -163,7 +163,7 @@
 <section class="prose-band">
   <div class="wrap">
     <article class="prose">
-      <h2><a href="#physical-host-architecture-physical-host" id="physical-host-architecture-physical-host">Physical Host Architecture {#physical-host}</a></h2>
+      <h2><a href="#physical-host-architecture" id="physical-host-architecture">Physical Host Architecture</a></h2>
 <p>The Automation Environment runs on a single dedicated bare-metal Linux host running Docker Engine and Docker Compose. Rather than exposing inbound home firewall ports, all public traffic arrives over an outbound-only Cloudflare Tunnel (<code>cloudflared</code>), while private operational tools, telemetry ingestion, and AI backend traffic traverse an encrypted Tailscale mesh.</p>
 <p>A deliberate architectural boundary separates rebuildable platform compute from durable operational state:</p>
 <ul>
@@ -171,14 +171,14 @@
 <li><strong>Stable container-name routing:</strong> Tunnel origins resolve internal services by Docker container names across shared bridge networks instead of ephemeral container IPs, surviving host reboots and cluster recreations cleanly.</li>
 <li><strong>Automation role:</strong> This host serves as the hub for CI/CD, Continuous Remediation (automated dependency patching and CVE response), and Continuous Migration (automated Spring framework upgrades).</li>
 </ul>
-<h2><a href="#kind-kubernetes-cluster-kind-cluster" id="kind-kubernetes-cluster-kind-cluster">KIND Kubernetes Cluster {#kind-cluster}</a></h2>
+<h2><a href="#kind-kubernetes-cluster" id="kind-kubernetes-cluster">KIND Kubernetes Cluster</a></h2>
 <p>Inside the physical host, a multi-node Kubernetes-in-Docker (KIND) cluster runs the control plane and worker nodes with full declarative lifecycle management:</p>
 <ul>
 <li><strong>Cilium CNI &amp; default-deny policy:</strong> Every workload defaults to deny-all egress and app-to-app isolation. Explicit network policies unlock only the exact paths needed (such as Cloud Foundry applications reaching the host OTLP collector or approved service bindings).</li>
 <li><strong>Real-domain CoreDNS rewrites:</strong> Platform components inside the cluster frequently call each other via public system hostnames. CoreDNS rewrite rules short-circuit internal platform domain lookups directly to the in-cluster Istio Gateway without leaving the host.</li>
 <li><strong>Declarative reconciliation:</strong> A versioned control image pairs Helmfile releases with automated post-install Kubernetes overlays so custom HTTPRoutes, Cilium policies, and AgentGateway configurations re-apply deterministically after any cluster rebuild.</li>
 </ul>
-<h2><a href="#cloud-foundry-on-kubernetes-cloud-foundry" id="cloud-foundry-on-kubernetes-cloud-foundry">Cloud Foundry on Kubernetes {#cloud-foundry}</a></h2>
+<h2><a href="#cloud-foundry-on-kubernetes" id="cloud-foundry-on-kubernetes">Cloud Foundry on Kubernetes</a></h2>
 <p>Cloud Foundry (<code>cf-for-k8s</code>) runs inside the KIND cluster to deliver a standard <code>cf push</code> developer experience backed by Kubernetes primitives:</p>
 <ul>
 <li><strong>Public system and application domains:</strong> The Cloud Foundry API, UAA, and login flows operate under <code>dashaun.xyz</code> (<code>api.dashaun.xyz</code>, <code>login.dashaun.xyz</code>, <code>uaa.dashaun.xyz</code>), while developer applications serve across <code>*.dashaun.dev</code> and <code>*.dashaun.ai</code>.</li>
@@ -187,14 +187,14 @@
 <li><strong>Open Service Brokers &amp; backing data:</strong> Applications bind isolated PostgreSQL databases, Redis caches, RabbitMQ brokers, S3-compatible object storage, and HashiCorp Vault secrets through standard Cloud Foundry service bindings.</li>
 <li><strong>Workloads:</strong> Runs live Spring Boot and Spring AI reference apps alongside Open WebUI wired directly into <code>agentrouter.dashaun.ai</code>.</li>
 </ul>
-<h2><a href="#grafana-lgtm-observability-lgtm" id="grafana-lgtm-observability-lgtm">Grafana LGTM Observability {#lgtm}</a></h2>
+<h2><a href="#grafana-lgtm-observability" id="grafana-lgtm-observability">Grafana LGTM Observability</a></h2>
 <p>Telemetry across the homelab converges in a single durable Grafana LGTM stack (<code>grafana/otel-lgtm</code>) combining <strong>L</strong>oki (logs), <strong>G</strong>rafana (visualization), <strong>T</strong>empo (distributed traces), <strong>M</strong>imir/Prometheus (metrics), and Pyroscope (continuous profiling):</p>
 <ul>
 <li><strong>Strict network split:</strong> OTLP gRPC and HTTP ingest endpoints stay bound strictly to private networks (LAN, Tailscale mesh, and the internal KIND bridge). They are never exposed through Cloudflare.</li>
 <li><strong>Public SSO dashboard access:</strong> The Grafana UI is served at <code>https://grafana.dashaun.ai</code> through Cloudflare Tunnel with anonymous access disabled and OIDC PKCE single sign-on enforced.</li>
 <li><strong>Versioned dashboards:</strong> Pre-built dashboards track Spring Boot application health and JVM/HTTP telemetry, AgentGateway token throughput (TTFT, TPOT, per-model and per-app breakdowns), and local CLI coding agent usage and quotas.</li>
 </ul>
-<h2><a href="#sonarqube-ce-quality-gates-sonarqube" id="sonarqube-ce-quality-gates-sonarqube">SonarQube CE Quality Gates {#sonarqube}</a></h2>
+<h2><a href="#sonarqube-ce-quality-gates" id="sonarqube-ce-quality-gates">SonarQube CE Quality Gates</a></h2>
 <p>SonarQube Community Edition runs as a standalone host-level Docker Compose stack backed by persistent PostgreSQL storage:</p>
 <ul>
 <li><strong>Private mesh access only:</strong> Served exclusively over private Tailscale HTTPS; SonarQube is never routed through Cloudflare Tunnel.</li>

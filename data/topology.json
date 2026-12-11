@@ -131,7 +131,7 @@
         "Patches CoreDNS so in-cluster platform components resolve public system and app domains directly to the internal Istio Gateway.",
         "Managed declaratively via a versioned control container image, Helmfile manifests, and automated post-install GitOps/entrypoint overlays."
       ],
-      "deepLink": "/environments/automation.html#kind-cluster"
+      "deepLink": "/environments/automation.html#kind-kubernetes-cluster"
     },
     {
       "id": "istio-gateway",
@@ -155,7 +155,7 @@
         "Receives tunneled HTTP traffic from cloudflared over the internal Docker bridge network.",
         "Gates unknown hosts at the edge of the cluster while forwarding authorized platform domains to Gorouter over verified internal TLS."
       ],
-      "deepLink": "/environments/automation.html#cloud-foundry"
+      "deepLink": "/environments/automation.html#cloud-foundry-on-kubernetes"
     },
     {
       "id": "agentgateway",
@@ -205,7 +205,7 @@
         "Hosts the shared OIDC Identity Provider issuing SSO tokens for Grafana, SonarQube, AgentGateway, and web applications.",
         "Runs Open WebUI and live Spring reference applications wired directly to AgentGateway and OTLP observability."
       ],
-      "deepLink": "/environments/automation.html#cloud-foundry"
+      "deepLink": "/environments/automation.html#cloud-foundry-on-kubernetes"
     },
     {
       "id": "backing-services",
@@ -227,7 +227,7 @@
         "Implements Open Service Broker APIs so Cloud Foundry apps bind databases, caches, queues, and secret stores cleanly via VCAP_SERVICES.",
         "Per-instance PostgreSQL roles and secrets are stored in Vault and injected without hardcoding credentials in repositories."
       ],
-      "deepLink": "/environments/automation.html#cloud-foundry"
+      "deepLink": "/environments/automation.html#cloud-foundry-on-kubernetes"
     },
     {
       "id": "lgtm",
@@ -251,7 +251,7 @@
         "Ingests OTLP from Cloud Foundry apps (via explicit Cilium egress policy), AgentGateway, and external lab hosts over private networking.",
         "Ships versioned dashboards for Spring Boot Applications, AgentRouter Token Usage, and CLI Agent Token & Quota Tracking."
       ],
-      "deepLink": "/environments/automation.html#lgtm"
+      "deepLink": "/environments/automation.html#grafana-lgtm-observability"
     },
     {
       "id": "sonarqube",
@@ -274,7 +274,7 @@
         "Protected by oauth2-proxy authenticating via PKCE against the shared Cloud Foundry OIDC Identity Provider.",
         "Never exposed to the public internet; powers Continuous Remediation and automated Spring upgrade verification pipelines."
       ],
-      "deepLink": "/environments/automation.html#sonarqube"
+      "deepLink": "/environments/automation.html#sonarqube-ce-quality-gates"
     },
     {
       "id": "registries",
@@ -296,7 +296,7 @@
         "Serves custom Cloud Foundry Linux stack images directly to KIND containerd nodes for fast, reliable staging.",
         "Proxies and caches Maven and OpenRewrite artifact repositories locally to speed up builds and automated recipe runs."
       ],
-      "deepLink": "/environments/automation.html#physical-host"
+      "deepLink": "/environments/automation.html#physical-host-architecture"
     },
     {
       "id": "ai-pool",
