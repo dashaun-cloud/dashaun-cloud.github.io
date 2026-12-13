@@ -1,5 +1,6 @@
 {
   "updated": "2026-12-11",
+  "readingOrder": ["cloudflare", "istio-gateway", "cloud-foundry", "backing-services", "registries", "agentgateway", "tailscale", "vllm-fleet", "ollama-fleet", "lgtm", "sonarqube", "physical-host", "kind-cluster", "ai-pool", "k11-fd1", "nuc-fd2"],
   "flows": [
     {
       "id": "all",
@@ -8,27 +9,27 @@
     },
     {
       "id": "ingress",
-      "label": "Cloud Foundry",
+      "label": "Public Request Path",
       "description": "Public HTTPS requests enter through Cloudflare Tunnel, hit Istio Gateway inside KIND, route via Gorouter to Cloud Foundry apps and backing services."
     },
     {
       "id": "ai",
-      "label": "AI & AgentGateway",
+      "label": "AI Request Path",
       "description": "Clients authenticate via OIDC JWT at agentrouter.dashaun.ai, pass CEL RBAC policies, traverse the private Tailscale mesh to vLLM and Ollama backends, and emit OTLP token telemetry."
     },
     {
       "id": "telemetry",
-      "label": "LGTM Telemetry",
+      "label": "Telemetry",
       "description": "Cloud Foundry workloads, AgentGateway, and lab systems stream private OTLP metrics, logs, and traces into the durable host Grafana LGTM stack."
     },
     {
       "id": "quality",
-      "label": "SonarQube",
+      "label": "Code Quality",
       "description": "Private CI/CD and Continuous Remediation workflows connect over Tailscale through oauth2-proxy and shared OIDC SSO into SonarQube CE."
     },
     {
       "id": "planned",
-      "label": "K11 + NUC",
+      "label": "Failure Domains (Planned)",
       "description": "Dual ESXi 8 failure domains under vCenter 8 preparing to run multi-domain Cloud Foundry, Tanzu Platform OSS, and active-active GemFire."
     }
   ],
@@ -37,6 +38,7 @@
       "id": "cloudflare",
       "label": "Cloudflare Edge & Tunnel",
       "shortLabel": "Cloudflare Tunnel",
+      "canvasSub": "Outbound-only public edge",
       "zone": "edge",
       "status": "live",
       "category": "edge",
@@ -66,6 +68,7 @@
       "id": "tailscale",
       "label": "Tailscale Private Mesh",
       "shortLabel": "Tailscale Mesh",
+      "canvasSub": "Private WireGuard overlay",
       "zone": "edge",
       "status": "live",
       "category": "mesh",
@@ -87,6 +90,7 @@
     },
     {
       "id": "physical-host",
+      "environment": true,
       "label": "Physical Host (Linux + Docker)",
       "shortLabel": "Automation Host",
       "zone": "automation",
@@ -137,6 +141,7 @@
       "id": "istio-gateway",
       "label": "Istio Gateway API",
       "shortLabel": "Istio Gateway",
+      "canvasSub": "*.dashaun.xyz",
       "zone": "automation",
       "status": "live",
       "category": "automation",
@@ -161,6 +166,7 @@
       "id": "agentgateway",
       "label": "AgentGateway",
       "shortLabel": "AgentGateway",
+      "canvasSub": "OIDC JWT + CEL RBAC",
       "zone": "automation",
       "status": "live",
       "category": "ai",
@@ -184,6 +190,7 @@
       "id": "cloud-foundry",
       "label": "Cloud Foundry (cf-for-k8s)",
       "shortLabel": "Cloud Foundry",
+      "canvasSub": "api.dashaun.xyz / *.dashaun.dev / *.dashaun.ai",
       "zone": "automation",
       "status": "live",
       "category": "cf",
@@ -211,6 +218,7 @@
       "id": "backing-services",
       "label": "Open Service Brokers & Data",
       "shortLabel": "Backing Services",
+      "canvasSub": "Brokers + app-scoped credentials",
       "zone": "automation",
       "status": "live",
       "category": "cf",
@@ -233,6 +241,7 @@
       "id": "lgtm",
       "label": "Grafana LGTM Stack",
       "shortLabel": "Grafana LGTM",
+      "canvasSub": "grafana.dashaun.ai",
       "zone": "automation",
       "status": "live",
       "category": "observability",
@@ -257,6 +266,7 @@
       "id": "sonarqube",
       "label": "SonarQube CE",
       "shortLabel": "SonarQube CE",
+      "canvasSub": "Private, OIDC SSO",
       "zone": "automation",
       "status": "live",
       "category": "observability",
@@ -280,6 +290,7 @@
       "id": "registries",
       "label": "Container & Artifact Cache",
       "shortLabel": "Registry & Cache",
+      "canvasSub": "Internal build cache",
       "zone": "automation",
       "status": "live",
       "category": "automation",
@@ -300,6 +311,7 @@
     },
     {
       "id": "ai-pool",
+      "environment": true,
       "label": "AI Infrastructure",
       "shortLabel": "AI Infrastructure",
       "zone": "ai",
@@ -326,6 +338,7 @@
       "id": "vllm-fleet",
       "label": "vLLM Serving Pool",
       "shortLabel": "vLLM (CUDA / ROCm / DGX)",
+      "canvasSub": "OpenAI-compatible /v1 over Tailscale",
       "zone": "ai",
       "status": "live",
       "category": "ai",
@@ -350,6 +363,7 @@
       "id": "ollama-fleet",
       "label": "Ollama & MLX Pool",
       "shortLabel": "Ollama / MLX + Media",
+      "canvasSub": "Ollama /v1 + local MCP over Tailscale",
       "zone": "ai",
       "status": "live",
       "category": "ai",
@@ -373,8 +387,10 @@
     },
     {
       "id": "k11-fd1",
+      "environment": true,
       "label": "K11 Environment (FD1)",
       "shortLabel": "K11 Cluster (FD1)",
+      "canvasSub": "Target: ESXi 8 + vCenter 8 + Cloud Foundry",
       "zone": "k11",
       "status": "construction",
       "category": "construction",
@@ -396,8 +412,10 @@
     },
     {
       "id": "nuc-fd2",
+      "environment": true,
       "label": "NUC Environment (FD2)",
       "shortLabel": "NUC Cluster (FD2)",
+      "canvasSub": "ESXi 8 installed, vCenter next",
       "zone": "nuc",
       "status": "construction",
       "category": "construction",
@@ -426,24 +444,30 @@
       "flows": ["all", "ingress"],
       "type": "ingress",
       "label": "HTTPS Tunnel -> CF Domains",
+      "canvasLabel": "HTTPS tunnel",
+      "labelAt": [182, 206, "start"],
       "path": "M 174 166 C 174 236, 174 260, 174 334"
     },
     {
-      "id": "l-cf-agw",
+      "id": "l-edge-agw",
       "from": "cloudflare",
       "to": "agentgateway",
       "flows": ["all", "ai"],
       "type": "ai",
       "label": "agentrouter.dashaun.ai",
+      "canvasLabel": "AI endpoint",
+      "labelAt": [320, 244, "start"],
       "path": "M 244 166 C 244 236, 380 248, 380 334"
     },
     {
-      "id": "l-cf-lgtm",
+      "id": "l-edge-lgtm",
       "from": "cloudflare",
       "to": "lgtm",
       "flows": ["all", "telemetry"],
       "type": "telemetry",
       "label": "grafana.dashaun.ai (SSO)",
+      "canvasLabel": "Grafana SSO",
+      "labelAt": [598, 226, "end"],
       "path": "M 290 166 C 324 214, 606 212, 606 284"
     },
     {
@@ -453,6 +477,8 @@
       "flows": ["all", "ingress"],
       "type": "ingress",
       "label": "Internal TLS -> Gorouter",
+      "canvasLabel": "Internal TLS",
+      "labelAt": [182, 426, "start"],
       "path": "M 174 406 L 174 438"
     },
     {
@@ -462,6 +488,8 @@
       "flows": ["all", "ingress"],
       "type": "ingress",
       "label": "OSB Bindings + Vault",
+      "canvasLabel": "OSB bindings",
+      "labelAt": [285, 533, "start"],
       "path": "M 277 518 L 277 540"
     },
     {
@@ -471,6 +499,8 @@
       "flows": ["all", "ai"],
       "type": "ai",
       "label": "OIDC JWKS + Spring AI",
+      "canvasLabel": "OIDC + Spring AI",
+      "labelAt": [372, 426, "end"],
       "path": "M 380 438 L 380 406"
     },
     {
@@ -480,6 +510,8 @@
       "flows": ["all", "ai"],
       "type": "ai",
       "label": "Encrypted Mesh Egress",
+      "canvasLabel": "Mesh egress",
+      "labelAt": [458, 264, "end"],
       "path": "M 412 334 C 412 246, 520 226, 520 166"
     },
     {
@@ -489,6 +521,8 @@
       "flows": ["all", "ai"],
       "type": "ai",
       "label": "OpenAI /v1 (vLLM)",
+      "canvasLabel": "OpenAI /v1",
+      "labelAt": [737, 138, "middle"],
       "path": "M 676 120 C 734 120, 742 178, 792 178"
     },
     {
@@ -498,6 +532,8 @@
       "flows": ["all", "ai"],
       "type": "ai",
       "label": "Ollama / MLX /v1",
+      "canvasLabel": "Ollama /v1",
+      "labelAt": [748, 236, "start"],
       "path": "M 676 142 C 742 142, 742 288, 792 288"
     },
     {
@@ -507,6 +543,8 @@
       "flows": ["all", "ai", "telemetry"],
       "type": "telemetry",
       "label": "OTLP + Token Metrics",
+      "canvasLabel": "OTLP",
+      "labelAt": [490, 328, "middle"],
       "path": "M 468 362 C 490 362, 490 334, 512 334"
     },
     {
@@ -516,6 +554,8 @@
       "flows": ["all", "telemetry"],
       "type": "telemetry",
       "label": "App OTLP Telemetry",
+      "canvasLabel": "OTLP",
+      "labelAt": [490, 420, "middle"],
       "path": "M 468 462 C 492 462, 492 364, 512 364"
     },
     {
@@ -525,6 +565,8 @@
       "flows": ["all", "quality"],
       "type": "quality",
       "label": "Private HTTPS + OIDC",
+      "canvasLabel": "Private HTTPS",
+      "labelAt": [736, 380, "start"],
       "path": "M 642 166 C 642 224, 728 240, 728 454 C 728 454, 714 454, 702 454"
     },
     {
@@ -534,6 +576,8 @@
       "flows": ["all", "quality"],
       "type": "quality",
       "label": "OIDC Token Issuer",
+      "canvasLabel": "OIDC",
+      "labelAt": [490, 488, "middle"],
       "path": "M 468 486 C 490 486, 490 462, 512 462"
     },
     {
@@ -543,6 +587,8 @@
       "flows": ["all", "ingress"],
       "type": "ingress",
       "label": "App Stacks & Artifacts",
+      "canvasLabel": "Images",
+      "labelAt": [490, 548, "middle"],
       "path": "M 512 562 C 488 562, 488 504, 468 504"
     },
     {
@@ -553,6 +599,8 @@
       "type": "planned",
       "dashed": true,
       "label": "Planned Active-Active Failover",
+      "canvasLabel": "Planned failover",
+      "labelAt": [420, 72, "middle"],
       "path": "M 316 112 C 460 52, 740 32, 740 448 C 740 448, 754 448, 770 448"
     },
     {
@@ -563,6 +611,8 @@
       "type": "planned",
       "dashed": true,
       "label": "vCenter 8 + GemFire Active-Active",
+      "canvasLabel": "vCenter + GemFire",
+      "labelAt": [973, 523, "start"],
       "path": "M 965 508 L 965 530"
     }
   ]

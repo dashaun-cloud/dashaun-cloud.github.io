@@ -16,9 +16,10 @@
   <script>
     (function () {
       var t = localStorage.getItem('dashaun-cloud-theme');
-      if (t === 'dark' || t === 'light') {
-        document.documentElement.setAttribute('data-theme', t);
+      if (t !== 'dark' && t !== 'light') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
+      document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
 </head>
@@ -34,20 +35,22 @@
       <a href="/" aria-current="page">Topology</a>
       <a href="/environments/automation.html">Automation</a>
       <a href="/environments/ai-infrastructure.html">AI Infrastructure</a>
-      <a href="/environments/k11.html">K11 (FD1)</a>
-      <a href="/environments/nuc.html">NUC (FD2)</a>
+      <a href="/environments/k11.html">K11 Cluster</a>
+      <a href="/environments/nuc.html">NUC Cluster</a>
       <a href="/roadmap.html">Roadmap</a>
       <a href="/gallery.html">Hardware</a>
       <a href="/about.html">About</a>
     </nav>
 
     <div class="header-actions">
-      <button type="button" class="btn btn-sm" data-theme-toggle aria-label="Toggle color theme">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <button type="button" class="btn btn-sm btn-icon theme-toggle" data-theme-toggle aria-label="Switch color theme">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>
+        </svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <circle cx="12" cy="12" r="4"/>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
         </svg>
-        <span data-theme-label>Dark Mode</span>
       </button>
       <button type="button" class="btn btn-sm nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation menu">
         Menu
@@ -63,38 +66,49 @@
       <div>
         <h1>Connected Homelab Architecture</h1>
         <p class="hero-lead">
-          A live, interactive blueprint of DaShaun's personal cloud: Cloud Foundry on KIND, unified local AI inference through AgentGateway, durable Grafana LGTM observability, private SonarQube quality gates, and dual failure domains under construction.
+          This is the lab I run at home to practice building, running, and managing software end to end: Cloud Foundry on <abbr title="Kubernetes in Docker">KIND</abbr>, local AI inference behind AgentGateway, <abbr title="Loki, Grafana, Tempo, and Mimir">LGTM</abbr> observability in Grafana, private SonarQube quality gates, and two failure domains still under construction. Pick a path below and follow a request through it.
         </p>
       </div>
-      <div class="hero-meta-strip">
-        <span class="badge badge-live">2 Environments Live</span>
-        <span class="badge badge-construction">2 Under Construction</span>
-        <span class="meta-pill">Snapshot: <span class="mono">2026-12-11</span></span>
-      </div>
+      <p class="hero-meta" data-topology-meta hidden>
+        <span class="badge badge-live" data-meta-live></span>
+        <span class="badge badge-construction" data-meta-building></span>
+        <span class="hero-updated">Updated <time data-meta-updated></time></span>
+      </p>
     </div>
 
     <div class="topology-studio" data-topology-studio data-topology-url="/data/topology.json">
       <div class="topology-toolbar">
-        <div class="flow-tabs" data-flow-tabs role="group" aria-label="Architecture flow views"></div>
+        <div class="flow-tabs" data-flow-tabs role="group" aria-label="Path views"></div>
         <div class="toolbar-controls">
           <button type="button" class="btn btn-sm" data-anim-toggle aria-pressed="false">Pause Flow</button>
-          <button type="button" class="btn btn-primary btn-sm" data-present-toggle title="Toggle fullscreen presentation view (Shortcut: P)">Present</button>
+          <button type="button" class="btn btn-primary btn-sm" data-present-toggle aria-pressed="false" title="Present full screen (shortcut: P)">Present</button>
         </div>
       </div>
 
       <div class="flow-caption">
-        <span data-flow-caption>Loading live connected architecture...</span>
-        <span class="flow-hint">Click any node to inspect details and connected hops. Press <kbd class="mono">P</kbd> to present.</span>
+        <span data-flow-caption>Loading the architecture diagram...</span>
+        <span class="flow-hint">
+          <span class="hint-pointer">Click any component to see its details and connections. Press <kbd>P</kbd> to present.</span>
+          <span class="hint-touch">Tap any component to see its details and connections.</span>
+        </span>
       </div>
 
+      <a class="skip-link" href="#topology-details">Skip to component details</a>
+
+
       <div class="topology-workspace">
-        <div class="topology-canvas" data-topology-canvas>
-          <p style="padding:1.5rem;">Rendering interactive architecture diagram...</p>
+        <div class="topology-stage" data-topology-stage>
+          <div class="topology-canvas" data-topology-canvas>
+            <p class="canvas-loading">Drawing the architecture diagram...</p>
+            <noscript><p class="canvas-loading">The interactive diagram needs JavaScript. Each environment is described below.</p></noscript>
+          </div>
+          <p class="pan-hint" aria-hidden="true">Swipe sideways to see AI Infrastructure and the failure domains</p>
         </div>
-        <aside class="inspector-panel" data-inspector aria-live="polite">
-          <p>Select any component in the diagram to drill down into endpoints, security boundaries, and connections.</p>
+        <aside class="inspector-panel" id="topology-details" data-inspector aria-label="Component details" tabindex="-1">
+          <p>Loading component details...</p>
         </aside>
       </div>
+      <p class="sr-only" data-topology-status aria-live="polite"></p>
     </div>
   </div>
 </section>
@@ -127,8 +141,8 @@
           <span class="spec-chip">Cloudflare Tunnel</span>
         </div>
         <div class="env-panel-foot">
-          <span class="mono" style="font-size:0.8rem;color:var(--ink-subtle);">Zero inbound firewall ports</span>
-          <a class="btn btn-primary btn-sm" href="/environments/automation.html">Inspect Cutaway &rarr;</a>
+          <span class="env-panel-note">Zero inbound firewall ports</span>
+          <a class="btn btn-sm" href="/environments/automation.html">Open Automation &rarr;</a>
         </div>
       </article>
 
@@ -147,8 +161,8 @@
           <span class="spec-chip">OTLP Token Metrics</span>
         </div>
         <div class="env-panel-foot">
-          <span class="mono" style="font-size:0.8rem;color:var(--ink-subtle);">Accelerator types published; quantities private</span>
-          <a class="btn btn-primary btn-sm" href="/environments/ai-infrastructure.html">Explore Models &rarr;</a>
+          <span class="env-panel-note">Accelerator types published; quantities private</span>
+          <a class="btn btn-sm" href="/environments/ai-infrastructure.html">Open AI Infrastructure &rarr;</a>
         </div>
       </article>
 
@@ -167,8 +181,8 @@
           <span class="spec-chip">Failure Domain 1</span>
         </div>
         <div class="env-panel-foot">
-          <span class="mono" style="font-size:0.8rem;color:var(--ink-subtle);">Next: ESXi 8 bring-up</span>
-          <a class="btn btn-sm" href="/environments/k11.html">View Status &rarr;</a>
+          <span class="env-panel-note">Next: ESXi 8 bring-up</span>
+          <a class="btn btn-sm" href="/environments/k11.html">Open K11 &rarr;</a>
         </div>
       </article>
 
@@ -187,57 +201,35 @@
           <span class="spec-chip">Failure Domain 2</span>
         </div>
         <div class="env-panel-foot">
-          <span class="mono" style="font-size:0.8rem;color:var(--ink-subtle);">Next: vCenter &amp; datastores</span>
-          <a class="btn btn-sm" href="/environments/nuc.html">View Status &rarr;</a>
+          <span class="env-panel-note">Next: vCenter &amp; datastores</span>
+          <a class="btn btn-sm" href="/environments/nuc.html">Open NUC &rarr;</a>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section" data-models-root>
+<section class="section" data-models-root data-model-limit="4">
   <div class="wrap">
     <div class="section-header">
       <div>
         <h2>Live Models via AgentGateway</h2>
         <p>Every Spring AI service, Open WebUI session, and CLI coding agent targets <code class="mono">https://agentrouter.dashaun.ai/v1</code> with OIDC JWT verification and full token telemetry in Grafana.</p>
       </div>
-      <a class="btn" href="/environments/ai-infrastructure.html">Full AI Infrastructure &rarr;</a>
+      <a class="btn" href="/environments/ai-infrastructure.html#models" data-model-all>See all models &rarr;</a>
     </div>
-
-    <div class="catalog-controls">
-      <div class="filter-pills" data-model-filters></div>
-      <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-        <span class="mono" style="font-size:0.82rem;color:var(--ink-subtle);" data-model-count></span>
-        <input type="search" class="search-input" data-model-search placeholder="Filter models or accelerators..." aria-label="Filter available AI models">
-      </div>
-    </div>
-
-    <div class="data-table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Model &amp; Gateway ID</th>
-            <th>Serving Engine</th>
-            <th>Accelerator Type</th>
-            <th>Capabilities</th>
-            <th>Primary Role</th>
-          </tr>
-        </thead>
-        <tbody data-model-tbody>
-          <tr><td colspan="5">Loading live model catalog...</td></tr>
-        </tbody>
-      </table>
+    <div class="model-cards" data-model-cards>
+      <p>Loading models...</p>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section" data-gallery-section hidden>
   <div class="wrap">
     <div class="section-header">
       <div>
         <h2>Physical Hardware Gallery</h2>
-        <p>Real homelab photography slots ready for scrubbed rack and cluster shots as hardware moves into permanent bays.</p>
+        <p>The real racks and clusters behind the diagram, scrubbed of identifying labels.</p>
       </div>
       <a class="btn" href="/gallery.html">Open Gallery &rarr;</a>
     </div>
@@ -245,11 +237,21 @@
   </div>
 </section>
 
+<section class="section closing-band">
+  <div class="wrap closing-inner">
+    <img class="closing-avatar" src="/img/brand-avatar.png" width="96" height="96" alt="" loading="lazy" decoding="async">
+    <div class="closing-copy">
+      <h2>Want to talk architecture?</h2>
+      <p>I'm DaShaun, a Spring Developer Advocate. I built this lab so every architecture conversation starts from something I actually run. My talks, writing, and books are at dashaun.com.</p>
+    </div>
+    <a class="btn btn-primary" href="https://dashaun.com">Visit dashaun.com &rarr;</a>
+  </div>
+</section>
+
 </main>
 
 <dialog class="lightbox" data-lightbox aria-label="Hardware photo preview">
   <div class="lightbox-inner">
-    <img src="" alt="">
     <div class="lightbox-bar">
       <strong data-lightbox-title></strong>
       <button type="button" class="btn btn-sm" data-lightbox-close>Close</button>
@@ -260,8 +262,8 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <strong style="color:var(--ink);font-family:var(--font-display);">dashaun.cloud</strong>
-      <p style="margin:0.35rem 0 0;font-size:0.88rem;">
+      <strong class="footer-brand">dashaun.cloud</strong>
+      <p class="footer-note">
         Living homelab architecture by DaShaun Carter. Built with JBake, published via GitHub Actions to GitHub Pages.
         Public DNS only; private IPs, internal hostnames, hardware counts, and machine identifiers are intentionally omitted.
       </p>
@@ -269,8 +271,8 @@
     <div class="footer-links">
       <a href="/environments/automation.html">Automation</a>
       <a href="/environments/ai-infrastructure.html">AI Infrastructure</a>
-      <a href="/environments/k11.html">K11 (FD1)</a>
-      <a href="/environments/nuc.html">NUC (FD2)</a>
+      <a href="/environments/k11.html">K11 Cluster</a>
+      <a href="/environments/nuc.html">NUC Cluster</a>
       <a href="/roadmap.html">Roadmap</a>
       <a href="/gallery.html">Hardware</a>
       <a href="/about.html">About</a>

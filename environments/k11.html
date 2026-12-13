@@ -16,9 +16,10 @@
   <script>
     (function () {
       var t = localStorage.getItem('dashaun-cloud-theme');
-      if (t === 'dark' || t === 'light') {
-        document.documentElement.setAttribute('data-theme', t);
+      if (t !== 'dark' && t !== 'light') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
+      document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
 </head>
@@ -34,20 +35,22 @@
       <a href="/">Topology</a>
       <a href="/environments/automation.html">Automation</a>
       <a href="/environments/ai-infrastructure.html">AI Infrastructure</a>
-      <a href="/environments/k11.html" aria-current="page">K11 (FD1)</a>
-      <a href="/environments/nuc.html">NUC (FD2)</a>
+      <a href="/environments/k11.html" aria-current="page">K11 Cluster</a>
+      <a href="/environments/nuc.html">NUC Cluster</a>
       <a href="/roadmap.html">Roadmap</a>
       <a href="/gallery.html">Hardware</a>
       <a href="/about.html">About</a>
     </nav>
 
     <div class="header-actions">
-      <button type="button" class="btn btn-sm" data-theme-toggle aria-label="Toggle color theme">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <button type="button" class="btn btn-sm btn-icon theme-toggle" data-theme-toggle aria-label="Switch color theme">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>
+        </svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <circle cx="12" cy="12" r="4"/>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
         </svg>
-        <span data-theme-label>Dark Mode</span>
       </button>
       <button type="button" class="btn btn-sm nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation menu">
         Menu
@@ -119,7 +122,6 @@
 
 <dialog class="lightbox" data-lightbox aria-label="Hardware photo preview">
   <div class="lightbox-inner">
-    <img src="" alt="">
     <div class="lightbox-bar">
       <strong data-lightbox-title></strong>
       <button type="button" class="btn btn-sm" data-lightbox-close>Close</button>
@@ -130,8 +132,8 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <strong style="color:var(--ink);font-family:var(--font-display);">dashaun.cloud</strong>
-      <p style="margin:0.35rem 0 0;font-size:0.88rem;">
+      <strong class="footer-brand">dashaun.cloud</strong>
+      <p class="footer-note">
         Living homelab architecture by DaShaun Carter. Built with JBake, published via GitHub Actions to GitHub Pages.
         Public DNS only; private IPs, internal hostnames, hardware counts, and machine identifiers are intentionally omitted.
       </p>
@@ -139,8 +141,8 @@
     <div class="footer-links">
       <a href="/environments/automation.html">Automation</a>
       <a href="/environments/ai-infrastructure.html">AI Infrastructure</a>
-      <a href="/environments/k11.html">K11 (FD1)</a>
-      <a href="/environments/nuc.html">NUC (FD2)</a>
+      <a href="/environments/k11.html">K11 Cluster</a>
+      <a href="/environments/nuc.html">NUC Cluster</a>
       <a href="/roadmap.html">Roadmap</a>
       <a href="/gallery.html">Hardware</a>
       <a href="/about.html">About</a>
