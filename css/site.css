@@ -226,13 +226,49 @@ code, .mono {
 }
 
 .brand-mark {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #5E9FAE;
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--border-strong);
+  transform-origin: 50% 85%;
+  transition: transform 0.45s var(--ease-out), box-shadow 0.2s ease;
+}
+
+.brand:hover .brand-mark,
+.brand:focus-visible .brand-mark {
+  transform: rotate(-8deg) scale(1.06);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--c-cf);
+}
+
+/* About page portrait */
+.prose-band--figure .wrap {
   display: grid;
-  place-items: center;
-  border-radius: 8px;
-  background: var(--ink);
-  color: var(--bg);
+  grid-template-columns: minmax(0, 74ch) minmax(220px, 320px);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.page-portrait {
+  margin: 0;
+  position: sticky;
+  top: 6rem;
+}
+
+.page-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.page-portrait figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
 }
 
 .site-nav {
@@ -1427,6 +1463,17 @@ code, .mono {
   }
   .site-nav.is-open {
     display: flex;
+  }
+}
+
+@media (max-width: 960px) {
+  .prose-band--figure .wrap {
+    grid-template-columns: 1fr;
+  }
+  .page-portrait {
+    position: static;
+    order: -1;
+    max-width: 240px;
   }
 }
 
