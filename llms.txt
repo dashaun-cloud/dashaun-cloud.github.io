@@ -24,4 +24,5 @@ Every page is static HTML. The topology diagram, model catalog, roadmap, and gal
 
 ## Optional
 
+- [github.com/dashaun-cloud](https://github.com/dashaun-cloud): GitHub organization with the lab automation, the published site, and a profile that summarizes the lab
 - [dashaun.com](https://dashaun.com): DaShaun's talks, writing, and bio
