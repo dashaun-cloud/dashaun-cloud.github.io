@@ -1,0 +1,27 @@
+# dashaun.cloud
+
+> The homelab that DaShaun Carter, a Spring Developer Advocate, runs to practice building, running, and managing software end to end. It documents Cloud Foundry on KIND, local AI inference behind AgentGateway, Grafana LGTM observability, SonarQube quality gates, and two failure domains under construction. Author site: https://dashaun.com
+
+Every page is static HTML. The topology diagram, model catalog, roadmap, and gallery are also published as JSON, listed under Data.
+
+## Pages
+
+- [Connected Homelab Architecture](https://dashaun.cloud/): Interactive topology of the whole lab, a text version of every component and connection, live models, and an FAQ
+- [Automation Environment](https://dashaun.cloud/environments/automation.html): Bare-metal Linux host running Docker, a KIND Kubernetes cluster, Cloud Foundry (cf-for-k8s), AgentGateway, Grafana LGTM, and SonarQube CE
+- [AI Infrastructure](https://dashaun.cloud/environments/ai-infrastructure.html): NVIDIA DGX Spark, RTX 5090, RTX 4090, AMD Ryzen AI Max+ PRO, and Apple Silicon behind one OpenAI-compatible endpoint at https://agentrouter.dashaun.ai/v1
+- [K11 Environment (Failure Domain 1)](https://dashaun.cloud/environments/k11.html): GMKtec NucBox K11 cluster with 2.5 GbE switching and its own NAS, under construction
+- [NUC Environment (Failure Domain 2)](https://dashaun.cloud/environments/nuc.html): Intel NUC cluster running ESXi 8 with its own NAS, under construction
+- [Project Roadmap](https://dashaun.cloud/roadmap.html): What is live, what is in progress, and what is planned
+- [Physical Hardware Gallery](https://dashaun.cloud/gallery.html): Photos of the racks and clusters
+- [About](https://dashaun.cloud/about.html): Why this homelab exists
+
+## Data
+
+- [topology.json](https://dashaun.cloud/data/topology.json): Every component, its boundary, endpoints, details, and the links between components
+- [models.json](https://dashaun.cloud/data/models.json): Accelerator types and the models routed through AgentGateway
+- [roadmap.json](https://dashaun.cloud/data/roadmap.json): Roadmap phases and milestones
+- [gallery.json](https://dashaun.cloud/data/gallery.json): Hardware photo metadata
+
+## Optional
+
+- [dashaun.com](https://dashaun.com): DaShaun's talks, writing, and bio

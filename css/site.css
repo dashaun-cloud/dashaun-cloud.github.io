@@ -882,9 +882,11 @@ code, .mono {
   outline: none;
 }
 
-/* Side by side, the canvas sets the row height and the panel scrolls inside it */
+/* Side by side, the canvas sets the row height and the panel scrolls inside it.
+   Scoped to the topology workspace: the Automation cutaway panel has no fixed
+   row height, so size containment would collapse it to its padding. */
 @media (min-width: 1081px) {
-  .inspector-panel {
+  .topology-workspace .inspector-panel {
     contain: size;
   }
 }
@@ -1193,6 +1195,10 @@ kbd {
   flex-wrap: wrap;
 }
 
+.env-panel-foot > .btn:only-child {
+  margin-left: auto;
+}
+
 /* Model Catalog Table & Controls */
 .catalog-controls {
   display: flex;
@@ -1472,6 +1478,14 @@ kbd {
 .gallery-media.has-photo {
   padding: 0;
   background-image: none;
+  display: block;
+  overflow: hidden;
+}
+
+/* Absolute so a photo's intrinsic size cannot stretch the 16:10 frame. */
+.gallery-media.has-photo img {
+  position: absolute;
+  inset: 0;
 }
 
 .gallery-placeholder {
@@ -1990,4 +2004,88 @@ abbr[title] {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Topology text outline: the diagram as plain HTML, baked at build time for
+   readers without JavaScript, screen readers, search engines, and AI agents. */
+.topology-outline {
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.topology-outline summary {
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.topology-outline[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.outline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  padding: 1.1rem;
+}
+
+.outline-node {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.outline-node h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.outline-node h4 {
+  font-size: 0.75rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  margin: 0.25rem 0 0;
+}
+
+.outline-node p,
+.outline-node ul {
+  margin: 0;
+}
+
+.outline-node ul {
+  padding-left: 1.1rem;
+  color: var(--ink-muted);
+}
+
+/* Frequently asked questions */
+.faq-list {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 72ch;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.faq-item summary {
+  cursor: pointer;
+  padding: 0.9rem 1.1rem;
+  font-weight: 600;
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0 1.1rem 1rem;
+  color: var(--ink-muted);
 }

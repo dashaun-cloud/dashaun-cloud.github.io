@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-15",
   "readingOrder": ["cloudflare", "istio-gateway", "cloud-foundry", "backing-services", "registries", "agentgateway", "tailscale", "vllm-fleet", "ollama-fleet", "lgtm", "sonarqube", "physical-host", "kind-cluster", "ai-pool", "k11-fd1", "nuc-fd2"],
   "flows": [
     {
@@ -326,7 +326,7 @@
       "endpoints": [
         "Routed via agentrouter.dashaun.ai"
       ],
-      "boundary": "Private Tailscale Backends (No Quantities Published)",
+      "boundary": "Private Tailscale Backends",
       "details": [
         "Matches workload profiles to accelerator strengths: distributed unified memory for large vision/reasoning models, discrete CUDA GPUs for low-latency coding and media generation, and unified-memory ROCm/MLX nodes for concurrent inference.",
         "All chat-capable models register cleanly as AgentgatewayModel resources so applications switch models with a single string change.",

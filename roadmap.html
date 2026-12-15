@@ -5,7 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project Roadmap | dashaun.cloud</title>
   <meta name="description" content="Living roadmap for dashaun.cloud: what runs in production today, what is under active construction, and where the homelab is headed next.">
+  <meta name="author" content="DaShaun Carter">
   <link rel="canonical" href="https://dashaun.cloud/roadmap.html">
+  <link rel="author" href="https://dashaun.com">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="dashaun.cloud">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Project Roadmap | dashaun.cloud">
+  <meta property="og:description" content="Living roadmap for dashaun.cloud: what runs in production today, what is under active construction, and where the homelab is headed next.">
+  <meta property="og:url" content="https://dashaun.cloud/roadmap.html">
+  <meta property="og:image" content="https://dashaun.cloud/img/og/ai-rack.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NVIDIA DGX Spark units mounted in a compact rack in DaShaun's homelab">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Project Roadmap | dashaun.cloud">
+  <meta name="twitter:description" content="Living roadmap for dashaun.cloud: what runs in production today, what is under active construction, and where the homelab is headed next.">
+  <meta name="twitter:image" content="https://dashaun.cloud/img/og/ai-rack.jpg">
+  <meta name="twitter:image:alt" content="NVIDIA DGX Spark units mounted in a compact rack in DaShaun's homelab">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://dashaun.com/#person",
+        "name": "DaShaun Carter",
+        "url": "https://dashaun.com",
+        "image": "https://dashaun.cloud/img/dashaun-illustration.jpg",
+        "jobTitle": "Spring Developer Advocate",
+        "worksFor": { "@type": "Organization", "name": "Broadcom" },
+        "sameAs": ["https://github.com/dashaun"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dashaun.cloud/#website",
+        "url": "https://dashaun.cloud/",
+        "name": "dashaun.cloud",
+        "description": "Interactive architecture of DaShaun Carter's homelab: Cloud Foundry, local AI inference, observability, and failure domains under construction.",
+        "inLanguage": "en",
+        "author": { "@id": "https://dashaun.com/#person" },
+        "publisher": { "@id": "https://dashaun.com/#person" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://dashaun.cloud/roadmap.html#webpage",
+        "url": "https://dashaun.cloud/roadmap.html",
+        "name": "Project Roadmap | dashaun.cloud",
+        "description": "Living roadmap for dashaun.cloud: what runs in production today, what is under active construction, and where the homelab is headed next.",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://dashaun.cloud/#website" },
+        "author": { "@id": "https://dashaun.com/#person" },
+        "dateModified": "2026-12-11",
+        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://dashaun.cloud/img/og/ai-rack.jpg", "width": 1200, "height": 630 },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "dashaun.cloud", "item": "https://dashaun.cloud/" },
+            { "@type": "ListItem", "position": 2, "name": "Project Roadmap", "item": "https://dashaun.cloud/roadmap.html" }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/png" href="/img/favicon-32x32.png" sizes="32x32">
   <link rel="icon" type="image/png" href="/img/favicon-16x16.png" sizes="16x16">
   <link rel="icon" type="image/png" href="/img/favicon-48x48.png" sizes="48x48">
@@ -67,7 +130,7 @@
         <h1>Project Roadmap</h1>
           <p>Living roadmap for dashaun.cloud: what runs in production today, what is under active construction, and where the homelab is headed next.</p>
       </div>
-      <span class="meta-pill">Last updated: <span class="mono">2026-12-11</span></span>
+      <span class="meta-pill">Last updated: <time class="mono" datetime="2026-12-11">2026-12-11</time></span>
     </div>
   </div>
 </section>
@@ -75,7 +138,140 @@
 <section class="section" style="border-top:none;">
   <div class="wrap">
     <div class="roadmap-columns" data-roadmap-root>
-      <p>Loading roadmap milestones...</p>
+        <section class="roadmap-phase">
+          <div class="env-panel-top">
+            <h3>Live Today</h3>
+            <span class="badge badge-live">Live</span>
+          </div>
+          <p style="margin:0;font-size:0.94rem;">Production homelab foundation serving live Cloud Foundry workloads, unified local AI inference, observability, and static analysis.</p>
+          <ul class="roadmap-list">
+                <li class="roadmap-item">
+                  <div class="roadmap-item-head">
+                    <h4>Automation Environment &amp; KIND Cluster</h4>
+                    <span class="spec-chip">Automation</span>
+                  </div>
+                  <p>Dedicated physical Linux host running Docker Engine, multi-node KIND with Cilium CNI, Istio Gateway API, and zero-port Cloudflare Tunnel ingress.</p>
+                </li>
+                <li class="roadmap-item">
+                  <div class="roadmap-item-head">
+                    <h4>Cloud Foundry (cf-for-k8s) Multi-Domain PaaS</h4>
+                    <span class="spec-chip">Automation</span>
+                  </div>
+                  <p>Live system API at api.dashaun.xyz, app routes on *.dashaun.dev and *.dashaun.ai, shared OIDC SSO Identity Provider, and Open Service Brokers.</p>
+                </li>
+                <li class="roadmap-item">
+                  <div class="roadmap-item-head">
+                    <h4>AgentGateway + Heterogeneous AI Infrastructure</h4>
+                    <span class="spec-chip">AI Infrastructure</span>
+                  </div>
+                  <p>Unified OpenAI-compatible gateway at agentrouter.dashaun.ai with strict OIDC JWT auth, per-user RBAC, and 7 live models across NVIDIA, AMD, and Apple Silicon.</p>
+                </li>
+                <li class="roadmap-item">
+                  <div class="roadmap-item-head">
+                    <h4>Durable Grafana LGTM Observability Stack</h4>
+                    <span class="spec-chip">Automation</span>
+                  </div>
+                  <p>Host-level Docker Compose LGTM stack surviving cluster rebuilds, private OTLP ingest, OIDC-protected grafana.dashaun.ai, and token/Spring Boot dashboards.</p>
+                </li>
+                <li class="roadmap-item">
+                  <div class="roadmap-item-head">
+                    <h4>SonarQube CE with Private Tailscale SSO</h4>
+                    <span class="spec-chip">Automation</span>
+                  </div>
+                  <p>Persistent PostgreSQL-backed SonarQube behind oauth2-proxy and OIDC PKCE SSO, isolated strictly to the private Tailscale mesh.</p>
+                </li>
+          </ul>
+        </section>
+        <section class="roadmap-phase">
+          <div class="env-panel-top">
+            <h3>In Progress (Now)</h3>
+            <span class="badge badge-construction">In Progress</span>
+          </div>
+          <p style="margin:0;font-size:0.94rem;">Commissioning both x86 virtualization failure domains and publishing continuous lab documentation.</p>
+          <ul class="roadmap-list">
+                <li class="roadmap-item">
+                  <div class="roadmap-item-head">
+                    <h4>NUC Environment (Failure Domain 2) vCenter &amp; Storage Wiring</h4>
+                    <span class="spec-chip">NUC (FD2)</span>
+                  </div>
+                  <p>ESXi 8 UEFI installs completed across cluster nodes; wiring VLAN segmentation, shared NAS datastores, and vCenter 8 management.</p>
+                </li>
+                <li class="roadmap-item">
+                  <div class="roadmap-item-head">
+                    <h4>K11 Environment (Failure Domain 1) ESXi 8 Bring-Up</h4>
+                    <span class="spec-chip">K11 (FD1)</span>
+                  </div>
+                  <p>2.5 GbE switching staged; validating UEFI boot, 2.5 GbE NIC drivers, and rolling ESXi 8 across the GMKtec NucBox K11 hosts.</p>
+                </li>
+                <li class="roadmap-item">
+                  <div class="roadmap-item-head">
+                    <h4>dashaun.cloud Live Architecture Showcase</h4>
+                    <span class="spec-chip">Documentation</span>
+                  </div>
+                  <p>JBake static site with interactive drill-down diagrams, automated CI/CD publishing, and physical hardware photography gallery.</p>
+                </li>
+          </ul>
+        </section>
+        <section class="roadmap-phase">
+          <div class="env-panel-top">
+            <h3>Next Up</h3>
+            <span class="badge badge-automation">Planned</span>
+          </div>
+          <p style="margin:0;font-size:0.94rem;">Multi-domain platform automation, active-active data resilience, and continuous Spring remediation.</p>
+          <ul class="roadmap-list">
+                <li class="roadmap-item">
+                  <div class="roadmap-item-head">
+                    <h4>Dual-Failure-Domain Cloud Foundry / Tanzu Platform OSS</h4>
+                    <span class="spec-chip">K11 + NUC</span>
+                  </div>
+                  <p>Deploy Cloud Foundry across both FD1 (K11) and FD2 (NUC) under vCenter 8 with Cloudflare edge routing across healthy domains.</p>
+                </li>
+                <li class="roadmap-item">
+                  <div class="roadmap-item-head">
+                    <h4>Active-Active GemFire Data Plane</h4>
+                    <span class="spec-chip">K11 + NUC</span>
+                  </div>
+                  <p>Replicate stateful Spring application data across both failure domains to demonstrate live region evacuation and zero-downtime failover.</p>
+                </li>
+                <li class="roadmap-item">
+                  <div class="roadmap-item-head">
+                    <h4>Continuous Remediation &amp; Migration Control Plane</h4>
+                    <span class="spec-chip">Automation</span>
+                  </div>
+                  <p>Expand Spring Boot + Spring AI orchestration on the Automation Environment to automate dependency patching, OpenRewrite upgrades, and SonarQube verification.</p>
+                </li>
+          </ul>
+        </section>
+        <section class="roadmap-phase">
+          <div class="env-panel-top">
+            <h3>Horizon</h3>
+            <span class="badge badge-automation">Planned</span>
+          </div>
+          <p style="margin:0;font-size:0.94rem;">Scale-to-zero edge compute, broader Spring portfolio reference apps, and live failure-injection demos.</p>
+          <ul class="roadmap-list">
+                <li class="roadmap-item">
+                  <div class="roadmap-item-head">
+                    <h4>KEDA Scale-to-Zero &amp; Edge Compute Pool</h4>
+                    <span class="spec-chip">Automation</span>
+                  </div>
+                  <p>Event-driven autoscaling for Spring workloads alongside dedicated ARM edge nodes.</p>
+                </li>
+                <li class="roadmap-item">
+                  <div class="roadmap-item-head">
+                    <h4>Full Spring Portfolio Live Reference Implementations</h4>
+                    <span class="spec-chip">Cloud Foundry</span>
+                  </div>
+                  <p>Publicly demonstrable production-style reference apps covering Spring Boot 4, Spring AI, Spring Modulith, Spring Security, and Observability.</p>
+                </li>
+                <li class="roadmap-item">
+                  <div class="roadmap-item-head">
+                    <h4>Automated Chaos &amp; Failure-Domain Evacuation Demos</h4>
+                    <span class="spec-chip">K11 + NUC</span>
+                  </div>
+                  <p>Repeatable live-presentation scripts demonstrating dual-ISP resilience and full failure-domain drain without dropping traffic.</p>
+                </li>
+          </ul>
+        </section>
     </div>
   </div>
 </section>
@@ -112,8 +308,8 @@
     <div>
       <strong class="footer-brand">dashaun.cloud</strong>
       <p class="footer-note">
-        Living homelab architecture by DaShaun Carter. Built with JBake, published via GitHub Actions to GitHub Pages.
-        Public DNS only; private IPs, internal hostnames, hardware counts, and machine identifiers are intentionally omitted.
+        Living homelab architecture by <a href="https://dashaun.com" rel="author">DaShaun Carter</a>. Built with JBake, published via GitHub Actions to GitHub Pages.
+        This page was last updated <time datetime="2026-12-11">2026-12-11</time>.
       </p>
     </div>
     <div class="footer-links">

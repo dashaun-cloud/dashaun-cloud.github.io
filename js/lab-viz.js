@@ -1003,7 +1003,7 @@
             <div class="gallery-media ${hasPhoto ? "has-photo" : ""}">
               ${
                 hasPhoto
-                  ? `<img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}" loading="lazy" data-zoom-src="${escapeHtml(item.src)}" data-zoom-title="${escapeHtml(item.title)}">`
+                  ? `<img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}"${item.width ? ` width="${Number(item.width)}" height="${Number(item.height)}"` : ""}${item.position ? ` style="object-position:${escapeHtml(item.position)}"` : ""} loading="lazy" data-zoom-src="${escapeHtml(item.src)}" data-zoom-title="${escapeHtml(item.title)}">`
                   : `<div class="gallery-placeholder">
                       <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                         <rect x="3" y="5" width="18" height="14" rx="2"/>

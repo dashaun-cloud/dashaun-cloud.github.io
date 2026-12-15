@@ -4,8 +4,71 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Infrastructure | dashaun.cloud</title>
-  <meta name="description" content="Heterogeneous local GPU and unified-memory accelerator fabric unified behind AgentGateway (agentrouter.dashaun.ai) with OIDC JWT auth, CEL RBAC, and OpenTelemetry token observability.">
+  <meta name="description" content="Local GPU and unified-memory accelerators behind AgentGateway (agentrouter.dashaun.ai) with OIDC JWT auth, CEL RBAC, and OpenTelemetry token metrics.">
+  <meta name="author" content="DaShaun Carter">
   <link rel="canonical" href="https://dashaun.cloud/environments/ai-infrastructure.html">
+  <link rel="author" href="https://dashaun.com">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="dashaun.cloud">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="AI Infrastructure | dashaun.cloud">
+  <meta property="og:description" content="Local GPU and unified-memory accelerators behind AgentGateway (agentrouter.dashaun.ai) with OIDC JWT auth, CEL RBAC, and OpenTelemetry token metrics.">
+  <meta property="og:url" content="https://dashaun.cloud/environments/ai-infrastructure.html">
+  <meta property="og:image" content="https://dashaun.cloud/img/og/ai-rack.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NVIDIA DGX Spark units mounted in a compact rack in DaShaun's homelab">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Infrastructure | dashaun.cloud">
+  <meta name="twitter:description" content="Local GPU and unified-memory accelerators behind AgentGateway (agentrouter.dashaun.ai) with OIDC JWT auth, CEL RBAC, and OpenTelemetry token metrics.">
+  <meta name="twitter:image" content="https://dashaun.cloud/img/og/ai-rack.jpg">
+  <meta name="twitter:image:alt" content="NVIDIA DGX Spark units mounted in a compact rack in DaShaun's homelab">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://dashaun.com/#person",
+        "name": "DaShaun Carter",
+        "url": "https://dashaun.com",
+        "image": "https://dashaun.cloud/img/dashaun-illustration.jpg",
+        "jobTitle": "Spring Developer Advocate",
+        "worksFor": { "@type": "Organization", "name": "Broadcom" },
+        "sameAs": ["https://github.com/dashaun"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dashaun.cloud/#website",
+        "url": "https://dashaun.cloud/",
+        "name": "dashaun.cloud",
+        "description": "Interactive architecture of DaShaun Carter's homelab: Cloud Foundry, local AI inference, observability, and failure domains under construction.",
+        "inLanguage": "en",
+        "author": { "@id": "https://dashaun.com/#person" },
+        "publisher": { "@id": "https://dashaun.com/#person" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://dashaun.cloud/environments/ai-infrastructure.html#webpage",
+        "url": "https://dashaun.cloud/environments/ai-infrastructure.html",
+        "name": "AI Infrastructure | dashaun.cloud",
+        "description": "Local GPU and unified-memory accelerators behind AgentGateway (agentrouter.dashaun.ai) with OIDC JWT auth, CEL RBAC, and OpenTelemetry token metrics.",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://dashaun.cloud/#website" },
+        "author": { "@id": "https://dashaun.com/#person" },
+        "dateModified": "2026-12-15",
+        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://dashaun.cloud/img/og/ai-rack.jpg", "width": 1200, "height": 630 },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "dashaun.cloud", "item": "https://dashaun.cloud/" },
+            { "@type": "ListItem", "position": 2, "name": "AI Infrastructure", "item": "https://dashaun.cloud/environments/ai-infrastructure.html" }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/png" href="/img/favicon-32x32.png" sizes="32x32">
   <link rel="icon" type="image/png" href="/img/favicon-16x16.png" sizes="16x16">
   <link rel="icon" type="image/png" href="/img/favicon-48x48.png" sizes="48x48">
@@ -65,7 +128,7 @@
     <div class="page-hero-row">
       <div>
         <h1>AI Infrastructure</h1>
-          <p>Heterogeneous local GPU and unified-memory accelerator fabric unified behind AgentGateway (agentrouter.dashaun.ai) with OIDC JWT auth, CEL RBAC, and OpenTelemetry token observability.</p>
+          <p>Local GPU and unified-memory accelerators behind AgentGateway (agentrouter.dashaun.ai) with OIDC JWT auth, CEL RBAC, and OpenTelemetry token metrics.</p>
       </div>
       <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
           <span class="badge badge-live">Live Today</span>
@@ -81,12 +144,73 @@
     <div class="section-header">
       <div>
         <h2>Available Accelerator Types</h2>
-        <p>Heterogeneous local compute matched to each inference profile. Hardware types are published transparently while machine quantities remain private.</p>
+        <p>Heterogeneous local compute matched to each inference profile.</p>
       </div>
       <span class="meta-pill">Gateway: <code class="mono">agentrouter.dashaun.ai/v1</code></span>
     </div>
 
-    <div class="accelerator-list" data-accelerators></div>
+    <div class="accelerator-list" data-accelerators>
+          <article class="accelerator-item">
+            <div class="env-panel-top">
+              <h3>NVIDIA DGX Spark</h3>
+              <span class="badge badge-ai">NVIDIA</span>
+            </div>
+            <div class="accelerator-arch">Grace Blackwell Unified Memory + High-Speed QSFP Interconnect</div>
+            <p style="margin:0;font-size:0.92rem;">Primary long-context reasoning and vision workhorse for multi-step coding agents and interactive workflows.</p>
+            <div class="env-spec-row">
+              <span class="spec-chip">vLLM (Distributed Pipeline Parallel)</span>
+              <span class="spec-chip">Unified Memory</span><span class="spec-chip">QSFP Fabric</span>
+            </div>
+          </article>
+          <article class="accelerator-item">
+            <div class="env-panel-top">
+              <h3>NVIDIA GeForce RTX 5090</h3>
+              <span class="badge badge-ai">NVIDIA</span>
+            </div>
+            <div class="accelerator-arch">Blackwell Discrete CUDA GPU</div>
+            <p style="margin:0;font-size:0.92rem;">Low-latency vision-language and fast developer coding inference for live demos and rapid iterations.</p>
+            <div class="env-spec-row">
+              <span class="spec-chip">vLLM (OpenAI-Compatible)</span>
+              <span class="spec-chip">CUDA</span><span class="spec-chip">Low Latency</span>
+            </div>
+          </article>
+          <article class="accelerator-item">
+            <div class="env-panel-top">
+              <h3>AMD Ryzen AI Max+ PRO (Radeon 8065S)</h3>
+              <span class="badge badge-ai">AMD</span>
+            </div>
+            <div class="accelerator-arch">High-Capacity Unified Memory APU</div>
+            <p style="margin:0;font-size:0.92rem;">High-capacity MoE model hosting and parallel AI inference capacity.</p>
+            <div class="env-spec-row">
+              <span class="spec-chip">vLLM (ROCm)</span>
+              <span class="spec-chip">Unified Memory</span><span class="spec-chip">ROCm</span>
+            </div>
+          </article>
+          <article class="accelerator-item">
+            <div class="env-panel-top">
+              <h3>Apple Silicon (M-Series)</h3>
+              <span class="badge badge-ai">Apple</span>
+            </div>
+            <div class="accelerator-arch">Unified Memory Architecture (Metal / MLX)</div>
+            <p style="margin:0;font-size:0.92rem;">Quiet, power-efficient local inference for thinking, vision, tool-calling, embeddings, and creative models.</p>
+            <div class="env-spec-row">
+              <span class="spec-chip">Ollama (MLX)</span>
+              <span class="spec-chip">Unified Memory</span><span class="spec-chip">Metal</span>
+            </div>
+          </article>
+          <article class="accelerator-item">
+            <div class="env-panel-top">
+              <h3>NVIDIA GeForce RTX 4090</h3>
+              <span class="badge badge-ai">NVIDIA</span>
+            </div>
+            <div class="accelerator-arch">Ada Lovelace Discrete CUDA GPU</div>
+            <p style="margin:0;font-size:0.92rem;">Dedicated local generative media pipeline for image, audio, and video synthesis.</p>
+            <div class="env-spec-row">
+              <span class="spec-chip">ComfyUI + Spring AI MCP</span>
+              <span class="spec-chip">CUDA</span><span class="spec-chip">Generative Media</span>
+            </div>
+          </article>
+    </div>
 
     <div class="section-header" id="models" style="margin-top:3rem;">
       <div>
@@ -115,7 +239,104 @@
           </tr>
         </thead>
         <tbody data-model-tbody>
-          <tr><td colspan="5">Loading live model catalog...</td></tr>
+          <tr>
+            <td>
+              <div class="model-id-cell"><strong>DeepSeek V4 Flash Vision</strong></div>
+              <div class="model-id-cell" style="margin-top:0.25rem;"><code>deepseek-ai/DeepSeek-V4-Flash-Vision-Exp</code><button type="button" class="copy-btn" data-copy="deepseek-ai/DeepSeek-V4-Flash-Vision-Exp" aria-label="Copy model ID deepseek-ai/DeepSeek-V4-Flash-Vision-Exp">Copy</button></div>
+            </td>
+            <td><span class="spec-chip">vLLM (OpenAI-Compatible)</span></td>
+            <td>NVIDIA DGX Spark</td>
+            <td>
+              <div class="env-spec-row">
+                <span class="spec-chip">vision</span><span class="spec-chip">reasoning</span><span class="spec-chip">coding</span><span class="spec-chip">tools</span>
+              </div>
+            </td>
+            <td style="color:var(--ink-muted);">Flagship fleet default for complex architecture analysis, agentic workflows, and multimodal understanding.</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="model-id-cell"><strong>Qwen 3.8 27B</strong></div>
+              <div class="model-id-cell" style="margin-top:0.25rem;"><code>qwen3.8-27b</code><button type="button" class="copy-btn" data-copy="qwen3.8-27b" aria-label="Copy model ID qwen3.8-27b">Copy</button></div>
+            </td>
+            <td><span class="spec-chip">vLLM (OpenAI-Compatible)</span></td>
+            <td>NVIDIA GeForce RTX 5090</td>
+            <td>
+              <div class="env-spec-row">
+                <span class="spec-chip">vision</span><span class="spec-chip">coding</span><span class="spec-chip">fast</span>
+              </div>
+            </td>
+            <td style="color:var(--ink-muted);">High-speed vision and code assistant used in live Spring AI demos and rapid developer tasks.</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="model-id-cell"><strong>Qwen 4 35B-A3B (MoE)</strong></div>
+              <div class="model-id-cell" style="margin-top:0.25rem;"><code>Qwen4-35B-A3B</code><button type="button" class="copy-btn" data-copy="Qwen4-35B-A3B" aria-label="Copy model ID Qwen4-35B-A3B">Copy</button></div>
+            </td>
+            <td><span class="spec-chip">vLLM (OpenAI-Compatible)</span></td>
+            <td>AMD Ryzen AI Max+ PRO</td>
+            <td>
+              <div class="env-spec-row">
+                <span class="spec-chip">reasoning</span><span class="spec-chip">coding</span><span class="spec-chip">tools</span>
+              </div>
+            </td>
+            <td style="color:var(--ink-muted);">Sparse Mixture-of-Experts model delivering strong throughput on unified-memory ROCm hardware.</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="model-id-cell"><strong>Qwen 3.6 35B MLX</strong></div>
+              <div class="model-id-cell" style="margin-top:0.25rem;"><code>qwen3.6:35b-mlx</code><button type="button" class="copy-btn" data-copy="qwen3.6:35b-mlx" aria-label="Copy model ID qwen3.6:35b-mlx">Copy</button></div>
+            </td>
+            <td><span class="spec-chip">Ollama (MLX)</span></td>
+            <td>Apple Silicon</td>
+            <td>
+              <div class="env-spec-row">
+                <span class="spec-chip">reasoning</span><span class="spec-chip">coding</span>
+              </div>
+            </td>
+            <td style="color:var(--ink-muted);">Unified-memory Apple Silicon reasoning model routed directly through AgentGateway.</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="model-id-cell"><strong>Gemma 4 31B MLX</strong></div>
+              <div class="model-id-cell" style="margin-top:0.25rem;"><code>gemma4:31b-mlx</code><button type="button" class="copy-btn" data-copy="gemma4:31b-mlx" aria-label="Copy model ID gemma4:31b-mlx">Copy</button></div>
+            </td>
+            <td><span class="spec-chip">Ollama (MLX)</span></td>
+            <td>Apple Silicon</td>
+            <td>
+              <div class="env-spec-row">
+                <span class="spec-chip">vision</span><span class="spec-chip">reasoning</span><span class="spec-chip">tools</span>
+              </div>
+            </td>
+            <td style="color:var(--ink-muted);">Multimodal thinking and tool-use model with extended context support.</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="model-id-cell"><strong>Inkling 2 Mini</strong></div>
+              <div class="model-id-cell" style="margin-top:0.25rem;"><code>inkling-2-mini:latest</code><button type="button" class="copy-btn" data-copy="inkling-2-mini:latest" aria-label="Copy model ID inkling-2-mini:latest">Copy</button></div>
+            </td>
+            <td><span class="spec-chip">Ollama</span></td>
+            <td>Apple Silicon</td>
+            <td>
+              <div class="env-spec-row">
+                <span class="spec-chip">fast</span>
+              </div>
+            </td>
+            <td style="color:var(--ink-muted);">Compact, low-latency model for quick classification, summarization, and lightweight automation.</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="model-id-cell"><strong>Muse Glimmer 30B MLX</strong></div>
+              <div class="model-id-cell" style="margin-top:0.25rem;"><code>muse-glimmer:30b-mlx</code><button type="button" class="copy-btn" data-copy="muse-glimmer:30b-mlx" aria-label="Copy model ID muse-glimmer:30b-mlx">Copy</button></div>
+            </td>
+            <td><span class="spec-chip">Ollama (MLX)</span></td>
+            <td>Apple Silicon</td>
+            <td>
+              <div class="env-spec-row">
+                <span class="spec-chip">creative</span><span class="spec-chip">reasoning</span>
+              </div>
+            </td>
+            <td style="color:var(--ink-muted);">Long-form creative and drafting model available on demand via the unified gateway.</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -163,8 +384,8 @@
     <div>
       <strong class="footer-brand">dashaun.cloud</strong>
       <p class="footer-note">
-        Living homelab architecture by DaShaun Carter. Built with JBake, published via GitHub Actions to GitHub Pages.
-        Public DNS only; private IPs, internal hostnames, hardware counts, and machine identifiers are intentionally omitted.
+        Living homelab architecture by <a href="https://dashaun.com" rel="author">DaShaun Carter</a>. Built with JBake, published via GitHub Actions to GitHub Pages.
+        This page was last updated <time datetime="2026-12-15">2026-12-15</time>.
       </p>
     </div>
     <div class="footer-links">
