@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "readingOrder": ["cloudflare", "istio-gateway", "cloud-foundry", "backing-services", "registries", "agentgateway", "tailscale", "vllm-fleet", "ollama-fleet", "lgtm", "sonarqube", "physical-host", "kind-cluster", "ai-pool", "k11-fd1", "nuc-fd2"],
   "flows": [
     {
@@ -346,9 +346,10 @@
       "y": 134,
       "w": 346,
       "h": 88,
-      "summary": "OpenAI-compatible engines serving GLM-5.3-Flash, qwen3.8-27b, and Qwen4-35B-A3B.",
+      "summary": "OpenAI-compatible engines serving GLM-5.3-Flash, DeepSeek-V4.1-Flash-1214, qwen3.8-27b, and Qwen4-35B-A3B.",
       "endpoints": [
         "GLM-5.3-Flash",
+        "DeepSeek-V4.1-Flash-1214",
         "qwen3.8-27b",
         "Qwen4-35B-A3B"
       ],

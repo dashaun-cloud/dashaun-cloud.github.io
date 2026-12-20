@@ -57,7 +57,7 @@
         "inLanguage": "en",
         "isPartOf": { "@id": "https://dashaun.cloud/#website" },
         "author": { "@id": "https://dashaun.com/#person" },
-        "dateModified": "2026-12-19",
+        "dateModified": "2026-12-20",
         "primaryImageOfPage": { "@type": "ImageObject", "url": "https://dashaun.cloud/img/og/ai-rack.jpg", "width": 1200, "height": 630 }
       }
     ]
@@ -130,7 +130,7 @@
       <p class="hero-meta" data-topology-meta>
         <span class="badge badge-live" data-meta-live>2 environments live</span>
         <span class="badge badge-construction" data-meta-building>2 under construction</span>
-        <span class="hero-updated">Updated <time data-meta-updated datetime="2026-12-19">2026-12-19</time></span>
+        <span class="hero-updated">Updated <time data-meta-updated datetime="2026-12-20">2026-12-20</time></span>
       </p>
     </div>
 
@@ -290,9 +290,9 @@
           <span class="badge badge-live">Live</span>
         </div>
         <div class="inspector-boundary">OpenAI-Compatible /v1 over Tailscale</div>
-        <p>OpenAI-compatible engines serving GLM-5.3-Flash, qwen3.8-27b, and Qwen4-35B-A3B.</p>
+        <p>OpenAI-compatible engines serving GLM-5.3-Flash, DeepSeek-V4.1-Flash-1214, qwen3.8-27b, and Qwen4-35B-A3B.</p>
         <h4>Endpoints</h4>
-        <ul><li>GLM-5.3-Flash</li><li>qwen3.8-27b</li><li>Qwen4-35B-A3B</li></ul>
+        <ul><li>GLM-5.3-Flash</li><li>DeepSeek-V4.1-Flash-1214</li><li>qwen3.8-27b</li><li>Qwen4-35B-A3B</li></ul>
         <h4>Connections</h4>
         <ul>
           <li>From Tailscale Mesh: OpenAI /v1 (vLLM)</li>
@@ -509,7 +509,7 @@
         <h2>Live Models via AgentGateway</h2>
         <p>Every Spring AI service, Open WebUI session, and CLI coding agent targets <code class="mono">https://agentrouter.dashaun.ai/v1</code> with OIDC JWT verification and full token telemetry in Grafana.</p>
       </div>
-      <a class="btn" href="/environments/ai-infrastructure.html#models" data-model-all>See all 7 models &rarr;</a>
+      <a class="btn" href="/environments/ai-infrastructure.html#models" data-model-all>See all 8 models &rarr;</a>
     </div>
     <div class="model-cards" data-model-cards>
           <article class="model-card">
@@ -520,6 +520,15 @@
             <div class="model-id-cell"><code>GLM-5.3-Flash</code><button type="button" class="copy-btn" data-copy="GLM-5.3-Flash" aria-label="Copy model ID GLM-5.3-Flash">Copy</button></div>
             <p class="model-card-meta">NVIDIA DGX Spark (2-Node Pair)</p>
             <p class="model-card-role">Fleet default for coding agents: 1M-token context, vision input, and tensor-parallel serving across a pair of DGX Sparks.</p>
+          </article>
+          <article class="model-card">
+            <div class="model-card-head">
+              <h3>DeepSeek V4.1 Flash</h3>
+              <span class="spec-chip">OpenAI-Compatible (Tensor Parallel)</span>
+            </div>
+            <div class="model-id-cell"><code>DeepSeek-V4.1-Flash-1214</code><button type="button" class="copy-btn" data-copy="DeepSeek-V4.1-Flash-1214" aria-label="Copy model ID DeepSeek-V4.1-Flash-1214">Copy</button></div>
+            <p class="model-card-meta">NVIDIA DGX Spark (2-Node Pair)</p>
+            <p class="model-card-role">Long-context reasoning model with vision input and a 1M-token window, served on a second DGX Spark pair for deep analysis and multi-step agent work.</p>
           </article>
           <article class="model-card">
             <div class="model-card-head">
@@ -538,15 +547,6 @@
             <div class="model-id-cell"><code>Qwen4-35B-A3B</code><button type="button" class="copy-btn" data-copy="Qwen4-35B-A3B" aria-label="Copy model ID Qwen4-35B-A3B">Copy</button></div>
             <p class="model-card-meta">AMD Ryzen AI Max+ PRO</p>
             <p class="model-card-role">Sparse Mixture-of-Experts model delivering strong throughput on unified-memory ROCm hardware.</p>
-          </article>
-          <article class="model-card">
-            <div class="model-card-head">
-              <h3>Qwen 3.6 35B MLX</h3>
-              <span class="spec-chip">Ollama (MLX)</span>
-            </div>
-            <div class="model-id-cell"><code>qwen3.6:35b-mlx</code><button type="button" class="copy-btn" data-copy="qwen3.6:35b-mlx" aria-label="Copy model ID qwen3.6:35b-mlx">Copy</button></div>
-            <p class="model-card-meta">Apple Silicon</p>
-            <p class="model-card-role">Unified-memory Apple Silicon reasoning model routed directly through AgentGateway.</p>
           </article>
     </div>
   </div>
@@ -693,7 +693,7 @@
       <strong class="footer-brand">dashaun.cloud</strong>
       <p class="footer-note">
         Living homelab architecture by <a href="https://dashaun.com" rel="author">DaShaun Carter</a>. Built with JBake, published via GitHub Actions to GitHub Pages.
-        This page was last updated <time datetime="2026-12-19">2026-12-19</time>.
+        This page was last updated <time datetime="2026-12-20">2026-12-20</time>.
       </p>
     </div>
     <div class="footer-links">
