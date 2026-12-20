@@ -55,20 +55,20 @@
   ],
   "models": [
     {
-      "id": "GLM-5.3-Flash",
-      "displayName": "GLM 5.3 Flash",
+      "id": "DeepSeek-V4.1-Flash-1214",
+      "displayName": "DeepSeek V4.1 Flash",
       "provider": "OpenAI-Compatible (Tensor Parallel)",
       "acceleratorType": "NVIDIA DGX Spark (2-Node Pair)",
       "capabilities": ["vision", "reasoning", "coding", "tools"],
       "role": "Fleet default for coding agents: 1M-token context, vision input, and tensor-parallel serving across a pair of DGX Sparks."
     },
     {
-      "id": "DeepSeek-V4.1-Flash-1214",
-      "displayName": "DeepSeek V4.1 Flash",
+      "id": "GLM-5.3-Flash",
+      "displayName": "GLM 5.3 Flash",
       "provider": "OpenAI-Compatible (Tensor Parallel)",
       "acceleratorType": "NVIDIA DGX Spark (2-Node Pair)",
       "capabilities": ["vision", "reasoning", "coding", "tools"],
-      "role": "Long-context reasoning model with vision input and a 1M-token window, served on a second DGX Spark pair for deep analysis and multi-step agent work."
+      "role": "Long-context reasoning model with vision input and a 1M-token window, served on a second DGX Spark pair for image-heavy and multi-step agent work."
     },
     {
       "id": "qwen3.8-27b",
