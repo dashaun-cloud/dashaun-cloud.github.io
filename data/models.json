@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-19",
   "gateway": {
     "endpoint": "https://agentrouter.dashaun.ai/v1",
     "protocol": "OpenAI-Compatible Chat Completions & Streaming",
@@ -11,9 +11,9 @@
       "id": "dgx-spark",
       "name": "NVIDIA DGX Spark",
       "vendor": "NVIDIA",
-      "architecture": "Grace Blackwell Unified Memory + High-Speed QSFP Interconnect",
-      "runtime": "vLLM (Distributed Pipeline Parallel)",
-      "role": "Primary long-context reasoning and vision workhorse for multi-step coding agents and interactive workflows.",
+      "architecture": "Grace Blackwell Unified Memory + Dual-Rail QSFP Interconnect",
+      "runtime": "OpenAI-Compatible (Tensor Parallel, 2-Node Pairs)",
+      "role": "Primary 1M-token-context reasoning and vision workhorse for multi-step coding agents, served by Spark pairs over a dual-rail QSFP link.",
       "tags": ["Unified Memory", "QSFP Fabric"]
     },
     {
@@ -55,12 +55,12 @@
   ],
   "models": [
     {
-      "id": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
-      "displayName": "DeepSeek V4 Flash Vision",
-      "provider": "vLLM (OpenAI-Compatible)",
-      "acceleratorType": "NVIDIA DGX Spark",
+      "id": "GLM-5.3-Flash",
+      "displayName": "GLM 5.3 Flash",
+      "provider": "OpenAI-Compatible (Tensor Parallel)",
+      "acceleratorType": "NVIDIA DGX Spark (2-Node Pair)",
       "capabilities": ["vision", "reasoning", "coding", "tools"],
-      "role": "Flagship fleet default for complex architecture analysis, agentic workflows, and multimodal understanding."
+      "role": "Fleet default for coding agents: 1M-token context, vision input, and tensor-parallel serving across a pair of DGX Sparks."
     },
     {
       "id": "qwen3.8-27b",

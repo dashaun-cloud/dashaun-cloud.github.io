@@ -157,10 +157,10 @@
               <h3>NVIDIA DGX Spark</h3>
               <span class="badge badge-ai">NVIDIA</span>
             </div>
-            <div class="accelerator-arch">Grace Blackwell Unified Memory + High-Speed QSFP Interconnect</div>
-            <p style="margin:0;font-size:0.92rem;">Primary long-context reasoning and vision workhorse for multi-step coding agents and interactive workflows.</p>
+            <div class="accelerator-arch">Grace Blackwell Unified Memory + Dual-Rail QSFP Interconnect</div>
+            <p style="margin:0;font-size:0.92rem;">Primary 1M-token-context reasoning and vision workhorse for multi-step coding agents, served by Spark pairs over a dual-rail QSFP link.</p>
             <div class="env-spec-row">
-              <span class="spec-chip">vLLM (Distributed Pipeline Parallel)</span>
+              <span class="spec-chip">OpenAI-Compatible (Tensor Parallel, 2-Node Pairs)</span>
               <span class="spec-chip">Unified Memory</span><span class="spec-chip">QSFP Fabric</span>
             </div>
           </article>
@@ -243,17 +243,17 @@
         <tbody data-model-tbody>
           <tr>
             <td>
-              <div class="model-id-cell"><strong>DeepSeek V4 Flash Vision</strong></div>
-              <div class="model-id-cell" style="margin-top:0.25rem;"><code>deepseek-ai/DeepSeek-V4-Flash-Vision-Exp</code><button type="button" class="copy-btn" data-copy="deepseek-ai/DeepSeek-V4-Flash-Vision-Exp" aria-label="Copy model ID deepseek-ai/DeepSeek-V4-Flash-Vision-Exp">Copy</button></div>
+              <div class="model-id-cell"><strong>GLM 5.3 Flash</strong></div>
+              <div class="model-id-cell" style="margin-top:0.25rem;"><code>GLM-5.3-Flash</code><button type="button" class="copy-btn" data-copy="GLM-5.3-Flash" aria-label="Copy model ID GLM-5.3-Flash">Copy</button></div>
             </td>
-            <td><span class="spec-chip">vLLM (OpenAI-Compatible)</span></td>
-            <td>NVIDIA DGX Spark</td>
+            <td><span class="spec-chip">OpenAI-Compatible (Tensor Parallel)</span></td>
+            <td>NVIDIA DGX Spark (2-Node Pair)</td>
             <td>
               <div class="env-spec-row">
                 <span class="spec-chip">vision</span><span class="spec-chip">reasoning</span><span class="spec-chip">coding</span><span class="spec-chip">tools</span>
               </div>
             </td>
-            <td style="color:var(--ink-muted);">Flagship fleet default for complex architecture analysis, agentic workflows, and multimodal understanding.</td>
+            <td style="color:var(--ink-muted);">Fleet default for coding agents: 1M-token context, vision input, and tensor-parallel serving across a pair of DGX Sparks.</td>
           </tr>
           <tr>
             <td>
@@ -352,7 +352,7 @@
 <p>Instead of wiring every application, IDE, or agent directly to individual inference servers, all local AI traffic enters one Kubernetes-native <strong>AgentGateway</strong> deployed inside the Automation Environment&rsquo;s KIND cluster and published at <code>https://agentrouter.dashaun.ai/v1</code>.</p>
 <ol>
 <li><strong>Authentication &amp; Authorization:</strong> Every request must carry a valid OIDC JWT issued by the platform identity provider. Strict JWKS validation runs at the gateway edge before a request touches any model backend. Per-user CEL authorization policies separate open direct LLM models from restricted virtual agent routes.</li>
-<li><strong>Protocol Normalization:</strong> Direct backends run a mix of OpenAI-compatible vLLM engines and Ollama MLX servers. <code>AgentgatewayModel</code> manifests normalize <code>/v1</code> base paths and apply model-name transformations where needed so clients only ever speak standard OpenAI Chat Completions and streaming.</li>
+<li><strong>Protocol Normalization:</strong> Direct backends run a mix of OpenAI-compatible engines (vLLM and a tensor-parallel engine on the DGX Spark pairs) and Ollama MLX servers. <code>AgentgatewayModel</code> manifests normalize <code>/v1</code> base paths and apply model-name transformations where needed so clients only ever speak standard OpenAI Chat Completions and streaming.</li>
 <li><strong>Encrypted Mesh Egress:</strong> AgentGateway reaches each physical accelerator host over the private Tailscale mesh. Inference servers never expose public ports.</li>
 <li><strong>Token &amp; Latency Observability:</strong> An <code>AgentgatewayPolicy</code> streams OpenTelemetry traces and structured access logs to the host Grafana LGTM stack while Prometheus scrapes per-model, per-user, per-app, and per-agent token consumption, Time to First Token (TTFT), and Time Per Output Token (TPOT).</li>
 </ol>

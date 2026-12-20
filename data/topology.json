@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-19",
   "readingOrder": ["cloudflare", "istio-gateway", "cloud-foundry", "backing-services", "registries", "agentgateway", "tailscale", "vllm-fleet", "ollama-fleet", "lgtm", "sonarqube", "physical-host", "kind-cluster", "ai-pool", "k11-fd1", "nuc-fd2"],
   "flows": [
     {
@@ -336,8 +336,8 @@
     },
     {
       "id": "vllm-fleet",
-      "label": "vLLM Serving Pool",
-      "shortLabel": "vLLM (CUDA / ROCm / DGX)",
+      "label": "GPU Serving Pool",
+      "shortLabel": "vLLM + TP (CUDA / ROCm / DGX)",
       "canvasSub": "OpenAI-compatible /v1 over Tailscale",
       "zone": "ai",
       "status": "live",
@@ -346,15 +346,15 @@
       "y": 134,
       "w": 346,
       "h": 88,
-      "summary": "OpenAI-compatible vLLM engines serving DeepSeek-V4-Flash-Vision-Exp, qwen3.8-27b, and Qwen4-35B-A3B.",
+      "summary": "OpenAI-compatible engines serving GLM-5.3-Flash, qwen3.8-27b, and Qwen4-35B-A3B.",
       "endpoints": [
-        "DeepSeek-V4-Flash-Vision-Exp",
+        "GLM-5.3-Flash",
         "qwen3.8-27b",
         "Qwen4-35B-A3B"
       ],
       "boundary": "OpenAI-Compatible /v1 over Tailscale",
       "details": [
-        "Runs across NVIDIA DGX Spark (high-speed QSFP interconnect), NVIDIA RTX 5090, and AMD Ryzen AI Max+ PRO hardware.",
+        "Runs across NVIDIA DGX Spark pairs (dual-rail QSFP interconnect), NVIDIA RTX 5090, and AMD Ryzen AI Max+ PRO hardware.",
         "Delivers long-context vision, reasoning, and fast coding inference to Open WebUI, Spring AI services, and CLI coding agents."
       ],
       "deepLink": "/environments/ai-infrastructure.html#models"
