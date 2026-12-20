@@ -17,12 +17,12 @@
   <meta property="og:image" content="https://dashaun.cloud/img/og/ai-rack.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="NVIDIA DGX Spark units mounted in a compact rack in DaShaun's homelab">
+  <meta property="og:image:alt" content="NVIDIA DGX Spark units in 3D-printed rack faceplates in DaShaun's homelab">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI Infrastructure | dashaun.cloud">
   <meta name="twitter:description" content="Local GPU and unified-memory accelerators behind AgentGateway (agentrouter.dashaun.ai) with OIDC JWT auth, CEL RBAC, and OpenTelemetry token metrics.">
   <meta name="twitter:image" content="https://dashaun.cloud/img/og/ai-rack.jpg">
-  <meta name="twitter:image:alt" content="NVIDIA DGX Spark units mounted in a compact rack in DaShaun's homelab">
+  <meta name="twitter:image:alt" content="NVIDIA DGX Spark units in 3D-printed rack faceplates in DaShaun's homelab">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,7 +57,7 @@
         "inLanguage": "en",
         "isPartOf": { "@id": "https://dashaun.cloud/#website" },
         "author": { "@id": "https://dashaun.com/#person" },
-        "dateModified": "2026-12-15",
+        "dateModified": "2026-12-19",
         "primaryImageOfPage": { "@type": "ImageObject", "url": "https://dashaun.cloud/img/og/ai-rack.jpg", "width": 1200, "height": 630 },
         "breadcrumb": {
           "@type": "BreadcrumbList",
@@ -101,6 +101,7 @@
       <a href="/environments/ai-infrastructure.html" aria-current="page">AI Infrastructure</a>
       <a href="/environments/k11.html">K11 Cluster</a>
       <a href="/environments/nuc.html">NUC Cluster</a>
+      <a href="/software-factory.html">Software Factory</a>
       <a href="/roadmap.html">Roadmap</a>
       <a href="/gallery.html">Hardware</a>
       <a href="/about.html">About</a>
@@ -358,7 +359,7 @@
 <h2><a href="#workload-to-hardware-fit" id="workload-to-hardware-fit">Workload-to-Hardware Fit</a></h2>
 <p>Rather than forcing a single accelerator class to handle every workload, the AI Infrastructure pairs distinct hardware architectures with the jobs they execute best:</p>
 <ul>
-<li><strong>Distributed Unified Memory (NVIDIA DGX Spark):</strong> High-speed QSFP interconnect enables large multimodal reasoning and vision models with extended context windows for complex agentic coding sessions.</li>
+<li><strong>Distributed Unified Memory (NVIDIA DGX Spark):</strong> Four Sparks run as two pairs, each joined by a single 200 Gb/s ConnectX-7 QSFP link with RoCE and NCCL verified across both rails. That interconnect enables large multimodal reasoning and vision models with extended context windows for complex agentic coding sessions.</li>
 <li><strong>Discrete Blackwell CUDA (NVIDIA GeForce RTX 5090):</strong> Delivers rapid token throughput for low-latency coding, vision checks, and live customer Spring AI demonstrations.</li>
 <li><strong>High-Capacity ROCm Unified Memory (AMD Ryzen AI Max+ PRO / Radeon 8065S):</strong> Hosts sparse Mixture-of-Experts models via vLLM on ROCm for additional concurrent inference capacity.</li>
 <li><strong>Unified Memory MLX (Apple Silicon):</strong> Quiet, efficient Ollama serving for thinking models, embeddings, fast classifiers, and creative drafting.</li>
@@ -386,7 +387,7 @@
       <strong class="footer-brand">dashaun.cloud</strong>
       <p class="footer-note">
         Living homelab architecture by <a href="https://dashaun.com" rel="author">DaShaun Carter</a>. Built with JBake, published via GitHub Actions to GitHub Pages.
-        This page was last updated <time datetime="2026-12-15">2026-12-15</time>.
+        This page was last updated <time datetime="2026-12-19">2026-12-19</time>.
       </p>
     </div>
     <div class="footer-links">
@@ -394,6 +395,7 @@
       <a href="/environments/ai-infrastructure.html">AI Infrastructure</a>
       <a href="/environments/k11.html">K11 Cluster</a>
       <a href="/environments/nuc.html">NUC Cluster</a>
+      <a href="/software-factory.html">Software Factory</a>
       <a href="/roadmap.html">Roadmap</a>
       <a href="/gallery.html">Hardware</a>
       <a href="/about.html">About</a>

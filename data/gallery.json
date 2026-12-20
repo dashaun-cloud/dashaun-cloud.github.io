@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-19",
   "safetyNote": "All published hardware photos are scrubbed of EXIF/GPS metadata, serial numbers, MAC stickers, and private network labels.",
   "items": [
     {
@@ -8,11 +8,12 @@
       "environment": "AI Infrastructure",
       "status": "published",
       "src": "/img/hardware/ai-rack.webp",
-      "alt": "NVIDIA DGX Spark units mounted in black rack faceplates inside a compact silver mini rack",
-      "caption": "Rack-mounted AI accelerators connected via high-speed QSFP mesh and dedicated 2.5 GbE switching.",
+      "alt": "Four NVIDIA DGX Spark units and an AMD Ryzen AI Max+ PRO node stacked in white 3D-printed rack faceplates with blue, purple, green, orange, and gradient hex vents",
+      "caption": "Four NVIDIA DGX Spark units wired as two 200 Gb/s ConnectX-7 QSFP pairs, with the AMD Ryzen AI Max+ PRO node racked below them on a dedicated AI network segment.",
       "slotHint": "Drop scrubbed photo at assets/img/hardware/ai-rack.webp and update assets/data/gallery.json",
-      "width": 2400,
-      "height": 1910
+      "width": 864,
+      "height": 1151,
+      "position": "center 35%"
     },
     {
       "id": "nuc-cluster-stack",

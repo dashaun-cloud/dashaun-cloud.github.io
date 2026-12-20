@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Software Factory | dashaun.cloud</title>
+  <meta name="description" content="How the lab ships Spring Boot apps: a SLSA Build Level 3 release workflow, signed provenance, CycloneDX SBOMs, and OWASP Dependency-Track.">
+  <meta name="author" content="DaShaun Carter">
+  <link rel="canonical" href="https://dashaun.cloud/software-factory.html">
+  <link rel="author" href="https://dashaun.com">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="dashaun.cloud">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Software Factory | dashaun.cloud">
+  <meta property="og:description" content="How the lab ships Spring Boot apps: a SLSA Build Level 3 release workflow, signed provenance, CycloneDX SBOMs, and OWASP Dependency-Track.">
+  <meta property="og:url" content="https://dashaun.cloud/software-factory.html">
+  <meta property="og:image" content="https://dashaun.cloud/img/og/ai-rack.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NVIDIA DGX Spark units in 3D-printed rack faceplates in DaShaun's homelab">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Software Factory | dashaun.cloud">
+  <meta name="twitter:description" content="How the lab ships Spring Boot apps: a SLSA Build Level 3 release workflow, signed provenance, CycloneDX SBOMs, and OWASP Dependency-Track.">
+  <meta name="twitter:image" content="https://dashaun.cloud/img/og/ai-rack.jpg">
+  <meta name="twitter:image:alt" content="NVIDIA DGX Spark units in 3D-printed rack faceplates in DaShaun's homelab">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://dashaun.com/#person",
+        "name": "DaShaun Carter",
+        "url": "https://dashaun.com",
+        "image": "https://dashaun.cloud/img/dashaun-illustration.jpg",
+        "jobTitle": "Spring Developer Advocate",
+        "worksFor": { "@type": "Organization", "name": "Broadcom" },
+        "sameAs": ["https://github.com/dashaun", "https://www.linkedin.com/in/dashaun/"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dashaun.cloud/#website",
+        "url": "https://dashaun.cloud/",
+        "name": "dashaun.cloud",
+        "sameAs": ["https://github.com/dashaun-cloud"],
+        "description": "Interactive architecture of DaShaun Carter's homelab: Cloud Foundry, local AI inference, observability, and failure domains under construction.",
+        "inLanguage": "en",
+        "author": { "@id": "https://dashaun.com/#person" },
+        "publisher": { "@id": "https://dashaun.com/#person" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://dashaun.cloud/software-factory.html#webpage",
+        "url": "https://dashaun.cloud/software-factory.html",
+        "name": "Software Factory | dashaun.cloud",
+        "description": "How the lab ships Spring Boot apps: a SLSA Build Level 3 release workflow, signed provenance, CycloneDX SBOMs, and OWASP Dependency-Track.",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://dashaun.cloud/#website" },
+        "author": { "@id": "https://dashaun.com/#person" },
+        "dateModified": "2026-12-19",
+        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://dashaun.cloud/img/og/ai-rack.jpg", "width": 1200, "height": 630 },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "dashaun.cloud", "item": "https://dashaun.cloud/" },
+            { "@type": "ListItem", "position": 2, "name": "Software Factory", "item": "https://dashaun.cloud/software-factory.html" }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/png" href="/img/favicon-32x32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="/img/favicon-16x16.png" sizes="16x16">
+  <link rel="icon" type="image/png" href="/img/favicon-48x48.png" sizes="48x48">
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('dashaun-cloud-theme');
+      if (t !== 'dark' && t !== 'light') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <img class="brand-mark" src="/img/brand-avatar.png" width="36" height="36" alt="" decoding="async">
+      <span>dashaun.cloud</span>
+    </a>
+
+    <nav class="site-nav" data-site-nav aria-label="Primary navigation">
+      <a href="/">Topology</a>
+      <a href="/environments/automation.html">Automation</a>
+      <a href="/environments/ai-infrastructure.html">AI Infrastructure</a>
+      <a href="/environments/k11.html">K11 Cluster</a>
+      <a href="/environments/nuc.html">NUC Cluster</a>
+      <a href="/software-factory.html" aria-current="page">Software Factory</a>
+      <a href="/roadmap.html">Roadmap</a>
+      <a href="/gallery.html">Hardware</a>
+      <a href="/about.html">About</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-sm btn-icon theme-toggle" data-theme-toggle aria-label="Switch color theme">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>
+        </svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+      <button type="button" class="btn btn-sm nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation menu">
+        Menu
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="page-hero-row">
+      <div>
+        <h1>Software Factory</h1>
+          <p>How the lab ships Spring Boot apps: a SLSA Build Level 3 release workflow, signed provenance, CycloneDX SBOMs, and OWASP Dependency-Track.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+        <span class="badge badge-live">Live Today</span>
+        <a class="btn btn-sm" href="#slsa">SLSA Build L3</a>
+        <a class="btn btn-sm" href="#dependency-track">Dependency-Track</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="slsa" style="border-top:none;">
+  <div class="wrap">
+    <div class="section-header">
+      <div>
+        <h2>SLSA Build Level 3 Release Pipeline</h2>
+        <p>One reusable GitHub Actions workflow releases the Spring Boot apps in the fleet. Each job gets only the permissions it needs, and only the build job ever runs repository code.</p>
+      </div>
+      <span class="meta-pill">Signer: <code class="mono">dashaun-cloud/.github</code> <code class="mono">slsa-maven-release.yml@v1</code></span>
+    </div>
+
+    <figure class="factory-diagram">
+      <div class="factory-diagram-scroll" tabindex="0" role="region" aria-label="SLSA Build Level 3 pipeline diagram, scrolls horizontally on small screens">
+        <svg class="flow-svg" viewBox="0 0 1200 610" role="img" aria-labelledby="slsa-title slsa-desc">
+          <title id="slsa-title">SLSA Build Level 3 release pipeline</title>
+          <desc id="slsa-desc">A semantic version tag starts the reusable workflow. The build job runs Maven, tests, and CycloneDX SBOM generation with read-only permissions and no secrets. The attest job re-checks the JAR digest and signs SLSA provenance and an SBOM attestation with Sigstore without checking out code. The publish job sends the JAR to a private Maven repository, posts only the SBOM, VEX, provenance bundle, and checksums to the public GitHub Release, and uploads the SBOM to OWASP Dependency-Track. The verify job confirms the release has no JAR, pulls the JAR from the private repository, and verifies both attestations against the signer workflow on GitHub-hosted runners.</desc>
+          <defs>
+            <marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" class="flow-arrowhead"/>
+            </marker>
+          </defs>
+
+          <!-- Trust zones -->
+          <rect class="flow-zone flow-zone--untrusted" x="196" y="36" width="250" height="236" rx="14"/>
+          <text class="flow-zone-label" x="212" y="60">RUNS REPOSITORY CODE</text>
+          <rect class="flow-zone flow-zone--trusted" x="468" y="36" width="716" height="236" rx="14"/>
+          <text class="flow-zone-label" x="484" y="60">NEVER CHECKS OUT OR RUNS REPOSITORY CODE</text>
+
+          <!-- Trigger -->
+          <g class="flow-node flow-node--edge">
+            <rect x="16" y="104" width="150" height="112" rx="10"/>
+            <text class="flow-title" x="32" y="134">git tag</text>
+            <text class="flow-mono" x="32" y="158">v1.2.3</text>
+            <text class="flow-text" x="32" y="182">Immutable release</text>
+            <text class="flow-text" x="32" y="200">signed commits</text>
+          </g>
+
+          <!-- Jobs -->
+          <g class="flow-node flow-node--build">
+            <rect x="214" y="76" width="214" height="176" rx="10"/>
+            <text class="flow-step" x="230" y="100">JOB 1</text>
+            <text class="flow-title" x="230" y="124">build</text>
+            <text class="flow-chip" x="230" y="146">contents: read</text>
+            <text class="flow-text" x="230" y="172">Maven build + tests</text>
+            <text class="flow-text" x="230" y="192">CycloneDX SBOM + VEX</text>
+            <text class="flow-text" x="230" y="212">Optional Buildpacks image</text>
+            <text class="flow-muted" x="230" y="236">No signing, secrets, or cache</text>
+          </g>
+
+          <g class="flow-node flow-node--attest">
+            <rect x="486" y="76" width="214" height="176" rx="10"/>
+            <text class="flow-step" x="502" y="100">JOB 2</text>
+            <text class="flow-title" x="502" y="124">attest</text>
+            <text class="flow-chip" x="502" y="146">id-token + attestations</text>
+            <text class="flow-text" x="502" y="172">Re-checks JAR SHA-256</text>
+            <text class="flow-text" x="502" y="192">SLSA build provenance</text>
+            <text class="flow-text" x="502" y="212">CycloneDX SBOM attestation</text>
+            <text class="flow-muted" x="502" y="236">Sigstore keyless signing</text>
+          </g>
+
+          <g class="flow-node flow-node--publish">
+            <rect x="728" y="76" width="214" height="176" rx="10"/>
+            <text class="flow-step" x="744" y="100">JOB 3</text>
+            <text class="flow-title" x="744" y="124">publish</text>
+            <text class="flow-chip" x="744" y="146">contents: write</text>
+            <text class="flow-text" x="744" y="172">Re-checks JAR SHA-256</text>
+            <text class="flow-text" x="744" y="192">JAR to private repository</text>
+            <text class="flow-text" x="744" y="212">Evidence to public release</text>
+            <text class="flow-muted" x="744" y="236">SBOM to Dependency-Track</text>
+          </g>
+
+          <g class="flow-node flow-node--verify">
+            <rect x="962" y="76" width="206" height="176" rx="10"/>
+            <text class="flow-step" x="978" y="100">JOB 4</text>
+            <text class="flow-title" x="978" y="124">verify</text>
+            <text class="flow-chip" x="978" y="146">attestations: read</text>
+            <text class="flow-text" x="978" y="172">Release has no JAR</text>
+            <text class="flow-text" x="978" y="192">Pulls JAR back privately</text>
+            <text class="flow-text" x="978" y="212">gh attestation verify</text>
+            <text class="flow-muted" x="978" y="236">GitHub-hosted runners only</text>
+          </g>
+
+          <!-- Job handoffs -->
+          <path class="flow-line" d="M166 160 H210" marker-end="url(#flow-arrow)"/>
+          <path class="flow-line" d="M428 164 H482" marker-end="url(#flow-arrow)"/>
+          <path class="flow-line" d="M700 164 H724" marker-end="url(#flow-arrow)"/>
+          <path class="flow-line" d="M942 164 H958" marker-end="url(#flow-arrow)"/>
+
+          <!-- Destinations -->
+          <g class="flow-dest flow-dest--sigstore">
+            <rect x="486" y="340" width="214" height="104" rx="10"/>
+            <text class="flow-title-sm" x="502" y="368">GitHub Attestations</text>
+            <text class="flow-text" x="502" y="392">Sigstore bundles bound</text>
+            <text class="flow-text" x="502" y="410">to the signer workflow</text>
+            <text class="flow-muted" x="502" y="430">provenance + SBOM</text>
+          </g>
+
+          <g class="flow-dest flow-dest--public">
+            <rect x="660" y="476" width="230" height="112" rx="10"/>
+            <text class="flow-title-sm" x="676" y="504">Public GitHub Release</text>
+            <text class="flow-mono-sm" x="676" y="528">.cdx.json  vex/*.vex.json</text>
+            <text class="flow-mono-sm" x="676" y="548">.provenance.intoto.jsonl</text>
+            <text class="flow-mono-sm" x="676" y="568">SHA256SUMS   (no .jar)</text>
+          </g>
+
+          <g class="flow-dest flow-dest--dtrack">
+            <rect x="728" y="340" width="214" height="104" rx="10"/>
+            <text class="flow-title-sm" x="744" y="368">OWASP Dependency-Track</text>
+            <text class="flow-text" x="744" y="392">SBOM upload per release</text>
+            <text class="flow-text" x="744" y="410">Continuous CVE matching</text>
+            <text class="flow-muted" x="744" y="430">dependencytrack.dashaun.cloud</text>
+          </g>
+
+          <g class="flow-dest flow-dest--private">
+            <rect x="920" y="476" width="248" height="112" rx="10"/>
+            <text class="flow-title-sm" x="936" y="504">Private Maven Repository</text>
+            <text class="flow-text" x="936" y="528">Executable JAR only lives here</text>
+            <text class="flow-text" x="936" y="548">Reached over Tailscale</text>
+            <text class="flow-muted" x="936" y="568">Self-hosted Sonatype Nexus</text>
+          </g>
+
+          <g class="flow-dest flow-dest--consumer">
+            <rect x="16" y="340" width="430" height="248" rx="10"/>
+            <text class="flow-title-sm" x="32" y="368">Anyone can check a release</text>
+            <text class="flow-text" x="32" y="394">The SBOM, VEX, and provenance are public, so a</text>
+            <text class="flow-text" x="32" y="414">consumer with the JAR proves where it came from:</text>
+            <text class="flow-mono-sm" x="32" y="446">gh attestation verify app.jar \</text>
+            <text class="flow-mono-sm" x="48" y="466">--repo dashaun-cloud/&lt;app&gt; \</text>
+            <text class="flow-mono-sm" x="48" y="486">--signer-workflow \</text>
+            <text class="flow-mono-sm" x="64" y="506">dashaun-cloud/.github/.github/</text>
+            <text class="flow-mono-sm" x="64" y="526">workflows/slsa-maven-release.yml \</text>
+            <text class="flow-mono-sm" x="48" y="546">--deny-self-hosted-runners</text>
+            <text class="flow-muted" x="32" y="574">Add --predicate-type https://cyclonedx.org/bom for the SBOM</text>
+          </g>
+
+          <!-- Destination flows -->
+          <path class="flow-line flow-line--out" d="M593 252 V336" marker-end="url(#flow-arrow)"/>
+          <path class="flow-line flow-line--out" d="M835 252 V336" marker-end="url(#flow-arrow)"/>
+          <path class="flow-line flow-line--out" d="M770 252 V300 H714 V472" marker-end="url(#flow-arrow)"/>
+          <path class="flow-line flow-line--out" d="M900 252 V300 H1000 V472" marker-end="url(#flow-arrow)"/>
+          <text class="flow-edge-label" x="1004" y="320">JAR</text>
+          <text class="flow-edge-label" x="720" y="324">evidence</text>
+
+          <!-- Verify reads -->
+          <path class="flow-line flow-line--check" d="M1110 252 V472" marker-end="url(#flow-arrow)"/>
+          <text class="flow-edge-label" x="1102" y="400" text-anchor="end">pull + verify</text>
+          <path class="flow-line flow-line--check" d="M1050 252 V284 H1180 V600 H780 V592" marker-end="url(#flow-arrow)"/>
+          <text class="flow-edge-label" x="1172" y="300" text-anchor="end">assert no .jar</text>
+          <path class="flow-line flow-line--check" d="M446 464 H470 V392 H482" marker-end="url(#flow-arrow)"/>
+        </svg>
+      </div>
+      <figcaption>
+        <span class="flow-legend"><span class="flow-swatch flow-swatch--solid"></span>Artifact flow</span>
+        <span class="flow-legend"><span class="flow-swatch flow-swatch--check"></span>Verification</span>
+        <span class="flow-legend"><span class="flow-swatch flow-swatch--zone"></span>Trust boundary</span>
+        Every action in the workflow is pinned to a full commit SHA, and the build cannot see the credentials that sign or publish what it produced.
+      </figcaption>
+    </figure>
+
+    <div class="factory-jobs">
+      <article class="factory-job">
+        <span class="factory-job-step mono">Job 1</span>
+        <h3>build</h3>
+        <p class="factory-perm mono">contents: read</p>
+        <p>Checks out the tagged commit, validates the <code>vMAJOR.MINOR.PATCH</code> tag, runs the Maven build and tests on Java 25, and generates the CycloneDX SBOM that Spring Boot embeds at <code>META-INF/sbom/application.cdx.json</code>. When an app opts in, it also builds a Cloud Native Buildpacks OCI image with its own buildpack SBOM.</p>
+        <p class="factory-job-limit">It has no OIDC token, no attestation permission, no deploy secrets, and no shared Maven cache that a previous run could have poisoned.</p>
+      </article>
+      <article class="factory-job">
+        <span class="factory-job-step mono">Job 2</span>
+        <h3>attest</h3>
+        <p class="factory-perm mono">id-token: write, attestations: write</p>
+        <p>Downloads the release bundle, recomputes the JAR SHA-256, and refuses to continue on a mismatch. It then mints SLSA build provenance and a CycloneDX SBOM attestation with Sigstore keyless signing, bound to the reusable workflow identity.</p>
+        <p class="factory-job-limit">It never checks out or executes repository code, so nothing the app controls can reach the signing token.</p>
+      </article>
+      <article class="factory-job">
+        <span class="factory-job-step mono">Job 3</span>
+        <h3>publish</h3>
+        <p class="factory-perm mono">contents: write</p>
+        <p>Checks the digest one more time, deploys the executable JAR to a private Nexus repository over Tailscale, creates the public GitHub Release with only the SBOM, VEX documents, provenance bundle, and <code>SHA256SUMS</code>, and uploads the SBOM to OWASP Dependency-Track.</p>
+        <p class="factory-job-limit">Optional <code>publish-oci</code> and <code>attest-oci</code> jobs push the Buildpacks image to GHCR and attest its digest.</p>
+      </article>
+      <article class="factory-job">
+        <span class="factory-job-step mono">Job 4</span>
+        <h3>verify</h3>
+        <p class="factory-perm mono">attestations: read</p>
+        <p>Acts like a consumer. It fails the release if a <code>.jar</code> shows up on the public release, pulls the JAR back from the private repository, and runs <code>gh attestation verify</code> for both provenance and the SBOM against the signer workflow.</p>
+        <p class="factory-job-limit"><code>--deny-self-hosted-runners</code> rejects anything that was not built on an ephemeral GitHub-hosted runner.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="dependency-track">
+  <div class="wrap">
+    <div class="section-header">
+      <div>
+        <h2>OWASP Dependency-Track</h2>
+        <p>Every release SBOM lands in a self-hosted Dependency-Track portfolio that keeps matching components against new advisories long after the build finished.</p>
+      </div>
+      <span class="meta-pill">OIDC SSO: <code class="mono">dependencytrack.dashaun.cloud</code></span>
+    </div>
+
+    <figure class="factory-diagram">
+      <div class="factory-diagram-scroll" tabindex="0" role="region" aria-label="Dependency-Track data flow diagram, scrolls horizontally on small screens">
+        <svg class="flow-svg" viewBox="0 0 1200 360" role="img" aria-labelledby="dt-title dt-desc">
+          <title id="dt-title">OWASP Dependency-Track data flow</title>
+          <desc id="dt-desc">Release SBOMs from the SLSA workflow, buildpack image SBOMs, and VEX triage documents flow into OWASP Dependency-Track, which runs as a Docker Compose stack on the Automation Environment host behind Cloudflare Tunnel and OIDC single sign-on. OSV, GitHub Security Advisories, and the NVD feed vulnerability data in. Dependency-Track produces a project portfolio, component inventory, vulnerability findings, and policy results, and the running apps expose their own SBOM through Spring Boot Actuator.</desc>
+
+          <text class="flow-zone-label" x="16" y="28">INPUTS</text>
+          <g class="flow-node flow-node--build">
+            <rect x="16" y="44" width="300" height="84" rx="10"/>
+            <text class="flow-title-sm" x="32" y="72">Release SBOMs</text>
+            <text class="flow-text" x="32" y="96">CycloneDX JSON from every tagged</text>
+            <text class="flow-text" x="32" y="114">release, uploaded by the publish job</text>
+          </g>
+          <g class="flow-node flow-node--build">
+            <rect x="16" y="140" width="300" height="84" rx="10"/>
+            <text class="flow-title-sm" x="32" y="168">Buildpack image SBOMs</text>
+            <text class="flow-text" x="32" y="192">OS packages and JVM layers from</text>
+            <text class="flow-text" x="32" y="210">Cloud Native Buildpacks images</text>
+          </g>
+          <g class="flow-node flow-node--build">
+            <rect x="16" y="236" width="300" height="84" rx="10"/>
+            <text class="flow-title-sm" x="32" y="264">VEX documents</text>
+            <text class="flow-text" x="32" y="288">Triage decisions kept in each repo</text>
+            <text class="flow-text" x="32" y="306">under vex/ and shipped per release</text>
+          </g>
+
+          <rect class="flow-zone flow-zone--trusted" x="410" y="36" width="380" height="292" rx="14"/>
+          <text class="flow-zone-label" x="426" y="60">AUTOMATION HOST, DOCKER COMPOSE</text>
+          <g class="flow-node flow-node--dtrack">
+            <rect x="430" y="76" width="340" height="232" rx="10"/>
+            <text class="flow-title" x="450" y="108">Dependency-Track</text>
+            <text class="flow-text" x="450" y="136">API server + frontend behind one</text>
+            <text class="flow-text" x="450" y="156">nginx origin, PostgreSQL storage</text>
+            <text class="flow-text" x="450" y="188">Cloudflare Tunnel ingress, no open ports</text>
+            <text class="flow-text" x="450" y="208">OIDC Authorization Code + PKCE SSO</text>
+            <text class="flow-text" x="450" y="228">through the platform identity provider</text>
+            <text class="flow-muted" x="450" y="260">CI writes with a scoped API key:</text>
+            <text class="flow-mono-sm" x="450" y="282">BOM_UPLOAD, PROJECT_CREATION_UPLOAD</text>
+          </g>
+
+          <text class="flow-zone-label" x="884" y="28">VULNERABILITY SOURCES</text>
+          <g class="flow-node flow-node--source">
+            <rect x="884" y="44" width="300" height="60" rx="10"/>
+            <text class="flow-title-sm" x="900" y="70">OSV</text>
+            <text class="flow-text" x="900" y="90">Maven, npm, Go, PyPI, NuGet by PURL</text>
+          </g>
+          <g class="flow-node flow-node--source">
+            <rect x="884" y="114" width="300" height="60" rx="10"/>
+            <text class="flow-title-sm" x="900" y="140">GitHub Security Advisories</text>
+            <text class="flow-text" x="900" y="160">Reviewed advisories, alias sync on</text>
+          </g>
+          <g class="flow-node flow-node--source">
+            <rect x="884" y="184" width="300" height="60" rx="10"/>
+            <text class="flow-title-sm" x="900" y="210">NVD</text>
+            <text class="flow-text" x="900" y="230">CPE matching for the rest</text>
+          </g>
+          <g class="flow-node flow-node--edge">
+            <rect x="884" y="260" width="300" height="60" rx="10"/>
+            <text class="flow-title-sm" x="900" y="286">Same SBOM, served live</text>
+            <text class="flow-mono-sm" x="900" y="306">/actuator/sbom  /actuator/info</text>
+          </g>
+
+          <path class="flow-line" d="M316 86 H372 V170 H426" marker-end="url(#flow-arrow)"/>
+          <path class="flow-line" d="M316 182 H426" marker-end="url(#flow-arrow)"/>
+          <path class="flow-line" d="M316 278 H372 V196 H426" marker-end="url(#flow-arrow)"/>
+          <path class="flow-line flow-line--check" d="M880 74 H836 V160 H774" marker-end="url(#flow-arrow)"/>
+          <path class="flow-line flow-line--check" d="M880 144 H836"/>
+          <path class="flow-line flow-line--check" d="M880 214 H836 V160"/>
+        </svg>
+      </div>
+      <figcaption>
+        <span class="flow-legend"><span class="flow-swatch flow-swatch--solid"></span>SBOM and VEX uploads</span>
+        <span class="flow-legend"><span class="flow-swatch flow-swatch--check"></span>Advisory mirrors</span>
+        The portfolio shows every component in every released version, which findings are new, and which ones VEX already marked as not affected.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="prose-band" style="border-top:1px solid var(--border);">
+  <div class="wrap">
+    <article class="prose">
+      <h2><a href="#why-i-built-a-software-factory" id="why-i-built-a-software-factory">Why I Built a Software Factory</a></h2>
+<p>I wrote on the <a href="/about.html">About</a> page that a software factory is more than a pipeline that pushes artifacts out the door. This page covers the part of my factory that decides what is allowed to leave the building and how anyone can check it afterward.</p>
+<p>The Spring Boot apps in the fleet target Java 25 and Spring Boot 4, and they release through one reusable GitHub Actions workflow. Three apps release through it today, and a new app adopts it with a short caller workflow that passes <code>secrets: inherit</code>. Because the release logic lives in one place, a fix to the pipeline reaches every app at once, and the attestations all name the same signer.</p>
+<h2><a href="#what-slsa-build-level-3-asks-for" id="what-slsa-build-level-3-asks-for">What SLSA Build Level 3 Asks For</a></h2>
+<p><a href="https://slsa.dev/spec/v1.0/levels">SLSA</a> Build Level 3 says provenance must come from a hardened build platform, and that the build itself must not be able to forge it or reach the signing key. The workflow maps those requirements to jobs:</p>
+<ul>
+<li><strong>Hosted, ephemeral builds:</strong> every job runs on a fresh GitHub-hosted runner, and the verify step passes <code>--deny-self-hosted-runners</code>, so a release built anywhere else fails verification.</li>
+<li><strong>Provenance the build cannot touch:</strong> only the <code>attest</code> job holds <code>id-token: write</code>, and it never checks out the repository. The tests, Maven plugins, and build scripts all run in a job that has nothing to sign with.</li>
+<li><strong>Isolation between runs:</strong> there is no shared mutable Maven cache, so one release cannot poison the dependencies of the next.</li>
+<li><strong>Pinned and immutable inputs:</strong> every third-party action is pinned to a full commit SHA, release tags matching <code>v*</code> cannot be moved or deleted, and the workflow repository requires signed commits on <code>main</code>. Changes ship as a new workflow tag rather than a moved <code>v1</code>.</li>
+</ul>
+<h2><a href="#public-evidence-private-binaries" id="public-evidence-private-binaries">Public Evidence, Private Binaries</a></h2>
+<p>The public GitHub Release for each version carries the evidence: the CycloneDX SBOM, a buildpack image SBOM when there is one, VEX documents, the Sigstore provenance bundle, and <code>SHA256SUMS</code>. The executable JAR goes to a self-hosted Sonatype Nexus repository that CI reaches over Tailscale. Anyone can read what is inside a release and check the signatures, while the deployable artifact stays inside the lab. The verify job enforces that split on every release and fails if a <code>.jar</code> ever shows up publicly.</p>
+<h2><a href="#what-dependency-track-taught-me" id="what-dependency-track-taught-me">What Dependency-Track Taught Me</a></h2>
+<p>An SBOM only helps if something keeps reading it. OWASP Dependency-Track runs as a Docker Compose stack on the Automation Environment host, published at <code>dependencytrack.dashaun.cloud</code> through Cloudflare Tunnel with OIDC single sign-on. The publish job uploads each release SBOM with an API key that can only upload BOMs and create projects.</p>
+<p>My first uploads matched zero vulnerabilities, and that was the most useful lesson of the build. Dependency-Track 5 enables only the NVD out of the box, and the NVD matches on CPE identifiers. Maven SBOMs describe components with package URLs, so nothing lined up. Turning on the OSV and GitHub Security Advisories mirrors, both of which match by package URL, gave Dependency-Track advisories it could actually match against Maven components. If you stand up Dependency-Track for Java and see a clean bill of health on day one, check your data sources before you celebrate.</p>
+<h2><a href="#where-this-goes-next" id="where-this-goes-next">Where This Goes Next</a></h2>
+<p>Next up is closing the loop on remediation: Dependency-Track findings that open OpenRewrite and Spring Application Advisor upgrade pull requests, which then release through this same pipeline. You can follow that work on the <a href="/roadmap.html">Roadmap</a> and read the workflow itself in the public <a href="https://github.com/dashaun-cloud/.github/blob/main/.github/workflows/slsa-maven-release.yml">dashaun-cloud/.github</a> repository.</p>
+
+    </article>
+  </div>
+</section>
+
+</main>
+
+<dialog class="lightbox" data-lightbox aria-label="Hardware photo preview">
+  <div class="lightbox-inner">
+    <div class="lightbox-bar">
+      <strong data-lightbox-title></strong>
+      <button type="button" class="btn btn-sm" data-lightbox-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong class="footer-brand">dashaun.cloud</strong>
+      <p class="footer-note">
+        Living homelab architecture by <a href="https://dashaun.com" rel="author">DaShaun Carter</a>. Built with JBake, published via GitHub Actions to GitHub Pages.
+        This page was last updated <time datetime="2026-12-19">2026-12-19</time>.
+      </p>
+    </div>
+    <div class="footer-links">
+      <a href="/environments/automation.html">Automation</a>
+      <a href="/environments/ai-infrastructure.html">AI Infrastructure</a>
+      <a href="/environments/k11.html">K11 Cluster</a>
+      <a href="/environments/nuc.html">NUC Cluster</a>
+      <a href="/software-factory.html">Software Factory</a>
+      <a href="/roadmap.html">Roadmap</a>
+      <a href="/gallery.html">Hardware</a>
+      <a href="/about.html">About</a>
+      <a href="https://dashaun.com" target="_blank" rel="noopener">dashaun.com</a>
+      <a href="https://github.com/dashaun-cloud" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/lab-viz.js" defer></script>
+</body>
+</html>

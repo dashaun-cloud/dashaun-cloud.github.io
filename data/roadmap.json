@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-19",
   "phases": [
     {
       "id": "live",
@@ -31,6 +31,11 @@
           "title": "SonarQube CE with Private Tailscale SSO",
           "environment": "Automation",
           "detail": "Persistent PostgreSQL-backed SonarQube behind oauth2-proxy and OIDC PKCE SSO, isolated strictly to the private Tailscale mesh."
+        },
+        {
+          "title": "SLSA Build L3 Software Factory + OWASP Dependency-Track",
+          "environment": "Automation",
+          "detail": "One reusable release workflow with isolated build, attest, publish, and verify jobs, Sigstore provenance, public SBOM and VEX evidence, private JARs, and continuous SBOM analysis in Dependency-Track."
         }
       ]
     },
