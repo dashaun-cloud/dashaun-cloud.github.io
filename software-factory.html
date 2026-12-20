@@ -250,7 +250,7 @@
             <text class="flow-title-sm" x="744" y="368">OWASP Dependency-Track</text>
             <text class="flow-text" x="744" y="392">SBOM upload per release</text>
             <text class="flow-text" x="744" y="410">Continuous CVE matching</text>
-            <text class="flow-muted" x="744" y="430">dependencytrack.dashaun.cloud</text>
+            <text class="flow-muted" x="744" y="430">dependencycheck.dashaun.cloud</text>
           </g>
 
           <g class="flow-dest flow-dest--private">
@@ -339,7 +339,7 @@
         <h2>OWASP Dependency-Track</h2>
         <p>Every release SBOM lands in a self-hosted Dependency-Track portfolio that keeps matching components against new advisories long after the build finished.</p>
       </div>
-      <span class="meta-pill">OIDC SSO: <code class="mono">dependencytrack.dashaun.cloud</code></span>
+      <span class="meta-pill">OIDC SSO: <code class="mono">dependencycheck.dashaun.cloud</code></span>
     </div>
 
     <figure class="factory-diagram">
@@ -438,7 +438,7 @@
 <h2><a href="#public-evidence-private-binaries" id="public-evidence-private-binaries">Public Evidence, Private Binaries</a></h2>
 <p>The public GitHub Release for each version carries the evidence: the CycloneDX SBOM, a buildpack image SBOM when there is one, VEX documents, the Sigstore provenance bundle, and <code>SHA256SUMS</code>. The executable JAR goes to a self-hosted Sonatype Nexus repository that CI reaches over Tailscale. Anyone can read what is inside a release and check the signatures, while the deployable artifact stays inside the lab. The verify job enforces that split on every release and fails if a <code>.jar</code> ever shows up publicly.</p>
 <h2><a href="#what-dependency-track-taught-me" id="what-dependency-track-taught-me">What Dependency-Track Taught Me</a></h2>
-<p>An SBOM only helps if something keeps reading it. OWASP Dependency-Track runs as a Docker Compose stack on the Automation Environment host, published at <code>dependencytrack.dashaun.cloud</code> through Cloudflare Tunnel with OIDC single sign-on. The publish job uploads each release SBOM with an API key that can only upload BOMs and create projects.</p>
+<p>An SBOM only helps if something keeps reading it. OWASP Dependency-Track runs as a Docker Compose stack on the Automation Environment host, published at <code>dependencycheck.dashaun.cloud</code> through Cloudflare Tunnel with OIDC single sign-on. The publish job uploads each release SBOM with an API key that can only upload BOMs and create projects.</p>
 <p>My first uploads matched zero vulnerabilities, and that was the most useful lesson of the build. Dependency-Track 5 enables only the NVD out of the box, and the NVD matches on CPE identifiers. Maven SBOMs describe components with package URLs, so nothing lined up. Turning on the OSV and GitHub Security Advisories mirrors, both of which match by package URL, gave Dependency-Track advisories it could actually match against Maven components. If you stand up Dependency-Track for Java and see a clean bill of health on day one, check your data sources before you celebrate.</p>
 <h2><a href="#where-this-goes-next" id="where-this-goes-next">Where This Goes Next</a></h2>
 <p>Next up is closing the loop on remediation: Dependency-Track findings that open OpenRewrite and Spring Application Advisor upgrade pull requests, which then release through this same pipeline. You can follow that work on the <a href="/roadmap.html">Roadmap</a> and read the workflow itself in the public <a href="https://github.com/dashaun-cloud/.github/blob/main/.github/workflows/slsa-maven-release.yml">dashaun-cloud/.github</a> repository.</p>
