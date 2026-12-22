@@ -57,7 +57,7 @@
         "inLanguage": "en",
         "isPartOf": { "@id": "https://dashaun.cloud/#website" },
         "author": { "@id": "https://dashaun.com/#person" },
-        "dateModified": "2026-12-15",
+        "dateModified": "2026-12-21",
         "primaryImageOfPage": { "@type": "ImageObject", "url": "https://dashaun.cloud/img/og/ai-rack.jpg", "width": 1200, "height": 630 },
         "breadcrumb": {
           "@type": "BreadcrumbList",
@@ -281,7 +281,7 @@
 <ul>
 <li><strong>Private mesh access only:</strong> Served exclusively over private Tailscale HTTPS; SonarQube is never routed through Cloudflare Tunnel.</li>
 <li><strong>Zero-trust header SSO:</strong> An <code>oauth2-proxy</code> layer sits directly in front of SonarQube, validating users via OIDC PKCE against the shared platform identity provider before passing authenticated headers upstream.</li>
-<li><strong>Continuous Remediation loop:</strong> Integrates directly with automated Spring upgrade and vulnerability remediation workflows so every generated pull request is analyzed before merge.</li>
+<li><strong>Continuous Remediation loop:</strong> Provides static analysis for the lab. Advisor Cloud verifies proposed upgrades through temporary Cloud Foundry deployments. Providing scan evidence consistently for automated pull request review is in progress. See the <a href="/software-factory.html">Software Factory</a>.</li>
 </ul>
 
     </article>
@@ -305,7 +305,7 @@
       <strong class="footer-brand">dashaun.cloud</strong>
       <p class="footer-note">
         Living homelab architecture by <a href="https://dashaun.com" rel="author">DaShaun Carter</a>. Built with JBake, published via GitHub Actions to GitHub Pages.
-        This page was last updated <time datetime="2026-12-15">2026-12-15</time>.
+        This page was last updated <time datetime="2026-12-21">2026-12-21</time>.
       </p>
     </div>
     <div class="footer-links">

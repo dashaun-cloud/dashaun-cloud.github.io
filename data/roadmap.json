@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-21",
   "phases": [
     {
       "id": "live",
@@ -33,9 +33,9 @@
           "detail": "Persistent PostgreSQL-backed SonarQube behind oauth2-proxy and OIDC PKCE SSO, isolated strictly to the private Tailscale mesh."
         },
         {
-          "title": "SLSA Build L3 Software Factory + OWASP Dependency-Track",
+          "title": "Software Factory with Advisor Cloud and Verified Deploys",
           "environment": "Automation",
-          "detail": "One reusable release workflow with isolated build, attest, publish, and verify jobs, Sigstore provenance, public SBOM and VEX evidence, private JARs, and continuous SBOM analysis in Dependency-Track."
+          "detail": "Advisor Loop proposes Spring upgrades, Verify tests temporary Cloud Foundry deployments, and Promote tags tested releases. Reusable workflows attest artifacts and gate production deploys on Dependency-Track. Chronicle and Advisor Cloud have shipped through these workflows."
         }
       ]
     },
@@ -43,7 +43,7 @@
       "id": "now",
       "title": "In Progress (Now)",
       "status": "active",
-      "summary": "Commissioning both x86 virtualization failure domains and publishing continuous lab documentation.",
+      "summary": "Commissioning two virtualization failure domains and expanding verified delivery coverage.",
       "items": [
         {
           "title": "NUC Environment (Failure Domain 2) vCenter & Storage Wiring",
@@ -56,9 +56,9 @@
           "detail": "2.5 GbE switching staged; validating UEFI boot, 2.5 GbE NIC drivers, and rolling ESXi 8 across the GMKtec NucBox K11 hosts."
         },
         {
-          "title": "dashaun.cloud Live Architecture Showcase",
-          "environment": "Documentation",
-          "detail": "JBake static site with interactive drill-down diagrams, automated CI/CD publishing, and physical hardware photography gallery."
+          "title": "Verified Deploy Rollout and PR Review Evidence",
+          "environment": "Automation",
+          "detail": "Confirm the SSO edge Compose rollout, expand production deploy coverage to other managed GitHub organizations, and improve integration and scan evidence for automated reviews."
         }
       ]
     },
@@ -79,9 +79,9 @@
           "detail": "Replicate stateful Spring application data across both failure domains to demonstrate live region evacuation and zero-downtime failover."
         },
         {
-          "title": "Continuous Remediation & Migration Control Plane",
+          "title": "Dependency-Track Findings to Remediation Proposals",
           "environment": "Automation",
-          "detail": "Expand Spring Boot + Spring AI orchestration on the Automation Environment to automate dependency patching, OpenRewrite upgrades, and SonarQube verification."
+          "detail": "Use Dependency-Track findings to open issues and propose targeted fixes through the existing Advisor Cloud verification and promotion jobs."
         }
       ]
     },

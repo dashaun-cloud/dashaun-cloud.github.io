@@ -11,7 +11,7 @@ Every page is static HTML. The topology diagram, model catalog, roadmap, and gal
 - [AI Infrastructure](https://dashaun.cloud/environments/ai-infrastructure.html): NVIDIA DGX Spark, RTX 5090, RTX 4090, AMD Ryzen AI Max+ PRO, and Apple Silicon behind one OpenAI-compatible endpoint at https://agentrouter.dashaun.ai/v1
 - [K11 Environment (Failure Domain 1)](https://dashaun.cloud/environments/k11.html): GMKtec NucBox K11 cluster with 2.5 GbE switching and its own NAS, under construction
 - [NUC Environment (Failure Domain 2)](https://dashaun.cloud/environments/nuc.html): Intel NUC cluster running ESXi 8 with its own NAS, under construction
-- [Software Factory](https://dashaun.cloud/software-factory.html): SLSA Build Level 3 release workflow for Spring Boot apps (isolated build, attest, publish, verify jobs), signed provenance, CycloneDX SBOMs, and OWASP Dependency-Track
+- [Software Factory](https://dashaun.cloud/software-factory.html): Advisor Loop, Verify, and Promote, SLSA Build Level 3 releases, and verified Cloud Foundry and Docker Compose deploys gated by OWASP Dependency-Track
 - [Project Roadmap](https://dashaun.cloud/roadmap.html): What is live, what is in progress, and what is planned
 - [Physical Hardware Gallery](https://dashaun.cloud/gallery.html): Photos of the racks and clusters
 - [About](https://dashaun.cloud/about.html): Why this homelab exists
