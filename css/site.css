@@ -2286,6 +2286,19 @@ abbr[title] {
   gap: 1rem;
 }
 
+.factory-jobs--advisor,
+.factory-jobs--deployment {
+  margin-bottom: 1rem;
+}
+
+.factory-jobs--advisor {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.factory-jobs--deployment {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .factory-job {
   background: var(--surface);
   border: 1px solid var(--border);

@@ -150,7 +150,7 @@
         <p>Three hourly Advisor Cloud jobs take a proposed change from pull request to a tested release tag.</p>
       </div>
     </div>
-    <div class="factory-jobs">
+    <div class="factory-jobs factory-jobs--advisor">
       <article class="factory-job">
         <span class="factory-job-step mono">Hourly at :00 UTC</span>
         <h3>Advisor Loop</h3>
@@ -372,7 +372,7 @@
         <p>A successful tagged release hands off to the deploy workflow. It verifies provenance for the release artifact and checks the Dependency-Track analysis before changing the running service.</p>
       </div>
     </div>
-    <div class="factory-jobs">
+    <div class="factory-jobs factory-jobs--deployment">
       <article class="factory-job">
         <h3>Cloud Foundry</h3>
         <p>Deploys the verified JAR with a rolling push, checks application readiness, and rolls back a failed deployment.</p>
