@@ -823,6 +823,38 @@
 
     if (!tbodyEl) return;
 
+    // Copies the whole catalog, whatever filter is active. Rich editors and
+    // spreadsheets take the HTML table; plain-text targets get Markdown.
+    const copyTableBtn = root.querySelector("[data-model-copy-table]");
+    if (copyTableBtn) {
+      const headers = ["Model", "Gateway ID", "Serving Engine", "Accelerator Type", "Capabilities", "Primary Role"];
+      const rows = data.models.map((m) => [m.displayName, m.id, m.provider, m.acceleratorType, m.capabilities.join(", "), m.role]);
+      const mdRow = (cells) => `| ${cells.map((c) => String(c).replace(/\|/g, "\\|")).join(" | ")} |`;
+      const markdown = [mdRow(headers), mdRow(headers.map(() => "---")), ...rows.map(mdRow)].join("\n");
+      const htmlRow = (cells, tag) => `<tr>${cells.map((c) => `<${tag}>${escapeHtml(c)}</${tag}>`).join("")}</tr>`;
+      const html = `<table><thead>${htmlRow(headers, "th")}</thead><tbody>${rows.map((r) => htmlRow(r, "td")).join("")}</tbody></table>`;
+
+      copyTableBtn.addEventListener("click", async () => {
+        try {
+          if (window.ClipboardItem && navigator.clipboard.write) {
+            await navigator.clipboard.write([
+              new ClipboardItem({
+                "text/plain": new Blob([markdown], { type: "text/plain" }),
+                "text/html": new Blob([html], { type: "text/html" }),
+              }),
+            ]);
+          } else {
+            await navigator.clipboard.writeText(markdown);
+          }
+          copyTableBtn.textContent = "Copied";
+        } catch {
+          copyTableBtn.textContent = "Copy failed";
+        }
+        setTimeout(() => (copyTableBtn.textContent = "Copy table"), 1600);
+      });
+      copyTableBtn.hidden = false;
+    }
+
     const allCaps = ["all", ...new Set(data.models.flatMap((m) => m.capabilities))];
     let activeCap = "all";
     let query = "";
