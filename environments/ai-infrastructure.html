@@ -57,7 +57,7 @@
         "inLanguage": "en",
         "isPartOf": { "@id": "https://dashaun.cloud/#website" },
         "author": { "@id": "https://dashaun.com/#person" },
-        "dateModified": "2026-12-19",
+        "dateModified": "2026-12-23",
         "primaryImageOfPage": { "@type": "ImageObject", "url": "https://dashaun.cloud/img/og/ai-rack.jpg", "width": 1200, "height": 630 },
         "breadcrumb": {
           "@type": "BreadcrumbList",
@@ -202,14 +202,14 @@
           </article>
           <article class="accelerator-item">
             <div class="env-panel-top">
-              <h3>NVIDIA GeForce RTX 4090</h3>
+              <h3>NVIDIA GeForce RTX 4090 Laptop</h3>
               <span class="badge badge-ai">NVIDIA</span>
             </div>
-            <div class="accelerator-arch">Ada Lovelace Discrete CUDA GPU</div>
-            <p style="margin:0;font-size:0.92rem;">Dedicated local generative media pipeline for image, audio, and video synthesis.</p>
+            <div class="accelerator-arch">Ada Lovelace Laptop GPU (16 GB VRAM)</div>
+            <p style="margin:0;font-size:0.92rem;">Fast open-weight inference: a 20B Mixture-of-Experts model with native tool calling and reasoning served from a single laptop GPU.</p>
             <div class="env-spec-row">
-              <span class="spec-chip">ComfyUI + Spring AI MCP</span>
-              <span class="spec-chip">CUDA</span><span class="spec-chip">Generative Media</span>
+              <span class="spec-chip">vLLM (OpenAI-Compatible)</span>
+              <span class="spec-chip">CUDA</span><span class="spec-chip">Open Weights</span>
             </div>
           </article>
     </div>
@@ -300,6 +300,20 @@
           </tr>
           <tr>
             <td>
+              <div class="model-id-cell"><strong>GPT-OSS 20B</strong></div>
+              <div class="model-id-cell" style="margin-top:0.25rem;"><code>gpt-oss-20b</code><button type="button" class="copy-btn" data-copy="gpt-oss-20b" aria-label="Copy model ID gpt-oss-20b">Copy</button></div>
+            </td>
+            <td><span class="spec-chip">vLLM (OpenAI-Compatible)</span></td>
+            <td>NVIDIA GeForce RTX 4090 Laptop</td>
+            <td>
+              <div class="env-spec-row">
+                <span class="spec-chip">fast</span><span class="spec-chip">coding</span><span class="spec-chip">reasoning</span><span class="spec-chip">tools</span>
+              </div>
+            </td>
+            <td style="color:var(--ink-muted);">Open-weight 20B Mixture-of-Experts model served from the RTX 4090 laptop GPU, with native tool calling and reasoning for compact agentic tasks.</td>
+          </tr>
+          <tr>
+            <td>
               <div class="model-id-cell"><strong>Qwen 3.6 35B MLX</strong></div>
               <div class="model-id-cell" style="margin-top:0.25rem;"><code>qwen3.6:35b-mlx</code><button type="button" class="copy-btn" data-copy="qwen3.6:35b-mlx" aria-label="Copy model ID qwen3.6:35b-mlx">Copy</button></div>
             </td>
@@ -378,7 +392,7 @@
 <li><strong>Discrete Blackwell CUDA (NVIDIA GeForce RTX 5090):</strong> Delivers rapid token throughput for low-latency coding, vision checks, and live customer Spring AI demonstrations.</li>
 <li><strong>High-Capacity ROCm Unified Memory (AMD Ryzen AI Max+ PRO / Radeon 8065S):</strong> Hosts sparse Mixture-of-Experts models via vLLM on ROCm for additional concurrent inference capacity.</li>
 <li><strong>Unified Memory MLX (Apple Silicon):</strong> Quiet, efficient Ollama serving for thinking models, embeddings, fast classifiers, and creative drafting.</li>
-<li><strong>Dedicated Media Acceleration (NVIDIA GeForce RTX 4090):</strong> Runs local ComfyUI image, audio, and video generation pipelines behind a Spring AI MCP server.</li>
+<li><strong>Fast Open-Weight Inference (NVIDIA GeForce RTX 4090 Laptop):</strong> The laptop-class GPU hosts the open-weight gpt-oss-20b Mixture-of-Experts model through vLLM with native tool calling and reasoning, giving agents a fast, single-GPU option for compact agentic tasks.</li>
 </ul>
 
     </article>
@@ -402,7 +416,7 @@
       <strong class="footer-brand">dashaun.cloud</strong>
       <p class="footer-note">
         Living homelab architecture by <a href="https://dashaun.com" rel="author">DaShaun Carter</a>. Built with JBake, published via GitHub Actions to GitHub Pages.
-        This page was last updated <time datetime="2026-12-19">2026-12-19</time>.
+        This page was last updated <time datetime="2026-12-23">2026-12-23</time>.
       </p>
     </div>
     <div class="footer-links">

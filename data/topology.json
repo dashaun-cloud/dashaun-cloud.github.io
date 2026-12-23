@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-23",
   "readingOrder": ["cloudflare", "istio-gateway", "cloud-foundry", "backing-services", "registries", "agentgateway", "tailscale", "vllm-fleet", "ollama-fleet", "lgtm", "sonarqube", "physical-host", "kind-cluster", "ai-pool", "k11-fd1", "nuc-fd2"],
   "flows": [
     {
@@ -328,7 +328,7 @@
       ],
       "boundary": "Private Tailscale Backends",
       "details": [
-        "Matches workload profiles to accelerator strengths: distributed unified memory for large vision/reasoning models, discrete CUDA GPUs for low-latency coding and media generation, and unified-memory ROCm/MLX nodes for concurrent inference.",
+        "Matches workload profiles to accelerator strengths: distributed unified memory for large vision/reasoning models, discrete CUDA GPUs for low-latency coding, tool calling, and fast open-weight inference, and unified-memory ROCm/MLX nodes for concurrent inference.",
         "All chat-capable models register cleanly as AgentgatewayModel resources so applications switch models with a single string change.",
         "Zero third-party cloud API dependency for local agent workflows, Spring AI demos, and privacy-sensitive tasks."
       ],
@@ -346,16 +346,17 @@
       "y": 134,
       "w": 346,
       "h": 88,
-      "summary": "OpenAI-compatible engines serving GLM-5.3-Flash, DeepSeek-V4.1-Flash-1214, qwen3.8-27b, and Qwen4-35B-A3B.",
+      "summary": "OpenAI-compatible engines serving GLM-5.3-Flash, DeepSeek-V4.1-Flash-1214, qwen3.8-27b, Qwen4-35B-A3B, and gpt-oss-20b.",
       "endpoints": [
         "GLM-5.3-Flash",
         "DeepSeek-V4.1-Flash-1214",
         "qwen3.8-27b",
-        "Qwen4-35B-A3B"
+        "Qwen4-35B-A3B",
+        "gpt-oss-20b"
       ],
       "boundary": "OpenAI-Compatible /v1 over Tailscale",
       "details": [
-        "Runs across NVIDIA DGX Spark pairs (dual-rail QSFP interconnect), NVIDIA RTX 5090, and AMD Ryzen AI Max+ PRO hardware.",
+        "Runs across NVIDIA DGX Spark pairs (dual-rail QSFP interconnect), an NVIDIA RTX 5090, an NVIDIA RTX 4090 laptop GPU, and AMD Ryzen AI Max+ PRO hardware.",
         "Delivers long-context vision, reasoning, and fast coding inference to Open WebUI, Spring AI services, and CLI coding agents."
       ],
       "deepLink": "/environments/ai-infrastructure.html#models"
@@ -363,8 +364,8 @@
     {
       "id": "ollama-fleet",
       "label": "Ollama & MLX Pool",
-      "shortLabel": "Ollama / MLX + Media",
-      "canvasSub": "Ollama /v1 + local MCP over Tailscale",
+      "shortLabel": "Ollama / MLX Pool",
+      "canvasSub": "Ollama /v1 over Tailscale",
       "zone": "ai",
       "status": "live",
       "category": "ai",
@@ -372,17 +373,17 @@
       "y": 244,
       "w": 346,
       "h": 88,
-      "summary": "Apple Silicon MLX inference via Ollama plus RTX 4090 generative media pipelines.",
+      "summary": "Quiet Apple Silicon MLX inference via Ollama across unified-memory hosts.",
       "endpoints": [
         "qwen3.6:35b-mlx",
         "gemma4:31b-mlx",
         "inkling-2-mini:latest",
         "muse-glimmer:30b-mlx"
       ],
-      "boundary": "Ollama /v1 + Local MCP over Tailscale",
+      "boundary": "Ollama /v1 over Tailscale",
       "details": [
         "Serves thinking, vision, tool-calling, lightweight, and creative MLX models on unified-memory Apple Silicon hosts.",
-        "Pairs with an RTX 4090 workstation node dedicated to local image, audio, and video generation MCP pipelines."
+        "Runs alongside the GPU serving pool so Ollama backends stay on the same Tailscale mesh and AgentGateway routing."
       ],
       "deepLink": "/environments/ai-infrastructure.html#models"
     },

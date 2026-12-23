@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-23",
   "gateway": {
     "endpoint": "https://agentrouter.dashaun.ai/v1",
     "protocol": "OpenAI-Compatible Chat Completions & Streaming",
@@ -45,12 +45,12 @@
     },
     {
       "id": "rtx-4090",
-      "name": "NVIDIA GeForce RTX 4090",
+      "name": "NVIDIA GeForce RTX 4090 Laptop",
       "vendor": "NVIDIA",
-      "architecture": "Ada Lovelace Discrete CUDA GPU",
-      "runtime": "ComfyUI + Spring AI MCP",
-      "role": "Dedicated local generative media pipeline for image, audio, and video synthesis.",
-      "tags": ["CUDA", "Generative Media"]
+      "architecture": "Ada Lovelace Laptop GPU (16 GB VRAM)",
+      "runtime": "vLLM (OpenAI-Compatible)",
+      "role": "Fast open-weight inference: a 20B Mixture-of-Experts model with native tool calling and reasoning served from a single laptop GPU.",
+      "tags": ["CUDA", "Open Weights"]
     }
   ],
   "models": [
@@ -85,6 +85,14 @@
       "acceleratorType": "AMD Ryzen AI Max+ PRO",
       "capabilities": ["reasoning", "coding", "tools"],
       "role": "Sparse Mixture-of-Experts model delivering strong throughput on unified-memory ROCm hardware."
+    },
+    {
+      "id": "gpt-oss-20b",
+      "displayName": "GPT-OSS 20B",
+      "provider": "vLLM (OpenAI-Compatible)",
+      "acceleratorType": "NVIDIA GeForce RTX 4090 Laptop",
+      "capabilities": ["fast", "coding", "reasoning", "tools"],
+      "role": "Open-weight 20B Mixture-of-Experts model served from the RTX 4090 laptop GPU, with native tool calling and reasoning for compact agentic tasks."
     },
     {
       "id": "qwen3.6:35b-mlx",
